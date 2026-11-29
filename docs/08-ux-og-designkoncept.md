@@ -1,6 +1,6 @@
 # 08 · UX og designkoncept
 
-> **Status:** Koncept til afprøvning. Billederne er **konceptskitser med opdigtede data** – ikke skærmbilleder af et kørende system og ikke færdigt design. Skitserne ligger som HTML i [`design/mockups/`](../design/mockups/). Næste skridt er en klikbar prototype (afsnit 11).
+> **Status:** Koncept til afprøvning. Billederne er taget fra den **klikbare prototype** i dette repository. Den kører i browseren med opdigtede data – uden database, server og integrationer – og er ikke færdigt design. Se [README](../README.md) for, hvordan den startes.
 
 ## 1. Designprincipper
 
@@ -119,15 +119,15 @@ Uddybes i [09 · Mobilapps](09-mobilapps.md). Bærende idéer:
 
 **Vikaren:** Forsiden er *tilbud til dig* og *næste vagt*. Et tilbud viser sted, tid, forventet løn, transporttid og kendskab – og kan besvares med ét tryk. Efter vagten bekræftes timerne med ét tryk, og lønnen er forklaret linje for linje.
 
-![Vikarens app: forside, tilbud og bekræftelse af timer](skaermbilleder/03-vikarapp.png)
+![Vikarens app: forside, tilbud, bekræftet vagt og bekræftelse af timer](skaermbilleder/03-vikarapp.png)
 
 **Partneren (kunden):** Bestilling på under 20 sekunder med »som sidst«. Prisen vises før bestilling. Status følges uden at ringe, og ugens timer godkendes samlet – kun afvigelser kræver et blik.
 
-![Partnerens app: bestilling, status og godkendelse af timer](skaermbilleder/04-kundeapp.png)
+![Partnerens app: bestilling, status og godkendelse af timer](skaermbilleder/04-partnerapp.png)
 
 **Akutvagten:** Køen fra afsnit 3 i lommeformat – hele akutforløbet kan klares med én hånd. *(Ikke skitseret endnu.)*
 
-De fire skitser viser **det samme forløb** set fra fire sider: Kunden bestiller kl. 18:42, tre medarbejdere får tilbuddet, og kl. 18:51 har Anna sagt ja.
+De fire sider viser **det samme forløb**: Partneren bestiller kl. 18:42, tre medarbejdere får tilbuddet, og to minutter efter at Anna har set det, har hun sagt ja. I prototypen deler siderne tilstand, så hendes tryk straks ses hos disponenten, partneren og på driftscenteret.
 
 ## 8. Live-driftscenter
 
@@ -183,12 +183,16 @@ En `/tv`-rute i webapplikationen, vist i en browser i kiosktilstand på en lille
 - **Ingen indstillingsjungle.** Opsætning sker, hvor den bruges, med fornuftige standarder.
 - **Ingen følsomme oplysninger i notifikationer.** En push-besked siger »Nyt vagttilbud«, ikke hvor og om hvem.
 
-## 11. Næste skridt: klikbar prototype
+## 11. Prototypen – og næste skridt
 
-Før der bygges, bør de tre vigtigste forløb afprøves med rigtige brugere på en klikbar prototype med fiktive data:
+De tre vigtigste forløb findes nu som en klikbar prototype med opdigtede data:
 
-1. **Disponent:** akut bestilling → forslag → kaskade → besat.
-2. **Vikar:** tilbud → accept → briefing → bekræft timer.
-3. **Kunde:** bestil → følg status → godkend timer.
+1. **Disponent:** akut bestilling → forslag med begrundelse → udvid runde eller tilbyd direkte → besat.
+2. **Vikar:** tilbud → tag vagten eller sig nej tak → briefing → bekræft timer med forklaret løn.
+3. **Partner:** bestil med pris på forhånd → følg status → godkend ugens timer.
 
-Fem disponenter, fem vikarer og tre kunder er nok til at finde de største fejl – og billigere end at opdage dem efter udviklingen.
+Hertil kommer driftscenteret, som følger med i realtid.
+
+**Det, prototypen ikke er:** Den har ingen database, ingen server, intet login og ingen integrationer. Reglerne for egnethed og rangering er ikke bygget – kandidaterne og deres begrundelser er opdigtede. Den eneste rigtige forretningslogik er den lille lønberegning, som er skrevet og testet efter principperne i [03](03-teknisk-arkitektur.md).
+
+**Næste skridt** er at afprøve den med rigtige brugere: fem disponenter, fem vikarer og tre partnere er nok til at finde de største fejl – og billigere end at opdage dem efter udviklingen.

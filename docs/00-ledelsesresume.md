@@ -1,7 +1,7 @@
 # 00 · Ledelsesresumé
 
 > **Tilkaldt Vikar27 – produktretning og arkitektur.** Første leverance, november 2026.
-> Der er ikke bygget noget endnu: ingen database, ingen kode, ingen ændringer i CRM. Alle eksempler er fiktive.
+> Der er ikke bygget noget system endnu: ingen database, ingen server, ingen ændringer i CRM. Der findes en klikbar prototype med opdigtede data (se [README](../README.md)). Alle eksempler er fiktive.
 
 ## Anbefalingen på ét minut
 

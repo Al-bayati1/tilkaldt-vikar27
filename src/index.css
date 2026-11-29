@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Designvariabler i shadcn-format. Værdierne er aflæst fra CRM'ets side »I dag«. */
+@layer base {
+  :root {
+    --background: 210 42% 95%;
+    --foreground: 214 33% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 214 33% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 33% 14%;
+    --primary: 220 75% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 218 86% 94%;
+    --secondary-foreground: 214 33% 14%;
+    --muted: 213 35% 94%;
+    --muted-foreground: 218 20% 40%;
+    --accent: 218 67% 98%;
+    --accent-foreground: 214 33% 14%;
+    --destructive: 355 75% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 29% 85%;
+    --input: 213 29% 85%;
+    --ring: 220 75% 51%;
+    --radius: 1.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-sm text-foreground antialiased;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+}
+
+@layer utilities {
+  /* Sidens baggrund: fersken øverst, der toner over i lys blågrå. */
+  .bg-page {
+    background: linear-gradient(180deg, #ffe6d4 0, #faebe2 150px, #eff2f5 400px, #eef3f8 800px) #eef3f8;
+  }
+  .bg-page-phone {
+    background: linear-gradient(180deg, #ffe6d4 0, #faebe2 90px, #eff2f5 250px, #eef3f8 520px) #eef3f8;
+  }
+  /* Sovende nattevagt vises skraveret. */
+  .bg-stripes {
+    background: repeating-linear-gradient(135deg, #ece8fb 0 4px, #f7f5fe 4px 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

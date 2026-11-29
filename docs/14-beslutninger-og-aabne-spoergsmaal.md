@@ -48,6 +48,7 @@
 | B-26 | **CRM'ets visuelle stil gælder for Vikar27**: samme skrifter, farver, kort, menu og knapper | Eget udtryk for Vikar27 | Ét system, ét udtryk | Besluttet (dit krav) – de aflæste værdier erstattes af CRM'ets designvariabler |
 | B-27 | **Fælles topmenu, rollebaseret**: Bemanding og Vikarer ved siden af Partnere, Indbakke og Indsigt | Programskifter mellem to systemer | CRM-menuen har ikke plads til alle punkter for alle roller | Foreslået |
 | B-28 | **Roberta er assistenten i begge systemer** | Egen assistent i Vikar27 | Én assistent, ét sted at spørge | Foreslået |
+| B-29 | **Klikbar prototype i Lovables format** (Vite, React, TypeScript, Tailwind, shadcn-konventioner) med opdigtede data og uden server | Statiske skitser; prototype i et designværktøj | Kan afprøves med brugere nu og bruges videre i et Lovable-projekt | Besluttet (dit valg) |
 
 ## 3. Åbne spørgsmål
 

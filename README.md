@@ -2,7 +2,7 @@
 
 Tilkaldts egen AI-baserede platform til vikaradministration, booking, vagtplanlægning og drift.
 
-> **Status: afklaringsfase.** Repositoriet indeholder indtil videre kun produktretning, arkitektur og statiske konceptskitser. Der er ikke bygget nogen database eller applikation, og det eksisterende CRM er ikke ændret.
+> **Status: afklaringsfase.** Repositoriet indeholder produktretning, arkitektur og en klikbar prototype med opdigtede data. Der er ikke bygget nogen database, ingen server og ingen integrationer, og det eksisterende CRM er ikke ændret.
 
 ## Start her
 
@@ -31,9 +31,9 @@ Tilkaldts egen AI-baserede platform til vikaradministration, booking, vagtplanl�
 
 Diagrammerne er skrevet i Mermaid og vises direkte på GitHub.
 
-## Konceptskitser
+## Klikbar prototype
 
-Fire skitser med opdigtede data viser den samme akutte nattevagt set fra fire sider. De følger CRM'ets stil og er tegninger af designkonceptet – ikke skærmbilleder af et kørende system. Kildefilerne ligger i [`design/mockups/`](design/mockups/).
+Prototypen viser den samme akutte nattevagt fra fire sider: disponentens arbejdsflade, vikarens app, partnerens app og live-driftscenteret. De fire sider deler tilstand, så et tryk på »Tag vagten« i vikarens app straks kan ses hos disponenten, partneren og på driftscenteret. Alt ligger i browseren; der er ingen server, og alle navne, steder, satser og beløb er opdigtede.
 
 | Disponentens arbejdsflade | Live-driftscenter |
 |---|---|
@@ -41,7 +41,46 @@ Fire skitser med opdigtede data viser den samme akutte nattevagt set fra fire si
 
 | Vikarens app | Partnerens app |
 |---|---|
-| [![Vikarapp](docs/skaermbilleder/03-vikarapp.png)](docs/skaermbilleder/03-vikarapp.png) | [![Kundeapp](docs/skaermbilleder/04-kundeapp.png)](docs/skaermbilleder/04-kundeapp.png) |
+| [![Vikarens app](docs/skaermbilleder/03-vikarapp.png)](docs/skaermbilleder/03-vikarapp.png) | [![Partnerens app](docs/skaermbilleder/04-partnerapp.png)](docs/skaermbilleder/04-partnerapp.png) |
+
+### Kør den lokalt
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Åbn derefter `http://localhost:8080`. Den mørke bjælke nederst til højre skifter mellem de fire sider og starter forløbet forfra. Åbn gerne siderne i hver sit vindue – de følger hinanden.
+
+| Kommando | Gør |
+|---|---|
+| `npm run dev` | Starter prototypen på port 8080 |
+| `npm run build` | Bygger til `dist/` |
+| `npm run typecheck` | Kontrollerer typerne |
+| `npm test` | Kører testene af beregningskernen |
+
+### Opbygning
+
+Projektet følger opbygningen i et Lovable-projekt: Vite, React, TypeScript, Tailwind og shadcn-konventioner (`@/`-alias, `src/components/ui`, designvariabler i `src/index.css`).
+
+| Sti | Indhold |
+|---|---|
+| `src/pages/` | De fire sider: `Bemanding`, `VikarApp`, `PartnerApp`, `Driftscenter` |
+| `src/components/` | Fælles dele: menu, kort, knapper, telefonramme, døgnbånd |
+| `src/prototype/` | Opdigtede data og den fælles tilstand |
+| `src/lib/pay.ts` | En lille udgave af beregningskernen med test: samme input giver altid samme løn, og hver linje kan forklares |
+| `tailwind.config.ts`, `src/index.css` | Farver og skrifter, aflæst fra CRM'ets side »I dag« |
+
+### Fra GitHub til Lovable
+
+Ifølge [Lovables dokumentation](https://docs.lovable.dev/integrations/github) kan et eksisterende GitHub-repository ikke importeres; når et Lovable-projekt kobles til GitHub, opretter Lovable sit eget repository og synkroniserer som udgangspunkt standardgrenen. [Lovables FAQ](https://lovable.dev/faq/github/import-github-repo) beskriver det lidt anderledes, så det bør afprøves. Den sikre vej er:
+
+1. Opret et nyt Lovable-projekt for Vikar27, og kobl det til GitHub.
+2. Flyt indholdet af dette repository over i det repository, Lovable opretter.
+3. Lovable henter derefter ændringerne fra standardgrenen.
 
 ## Spilleregler for dette repository
 
