@@ -2,7 +2,7 @@
 
 Tilkaldts egen AI-baserede platform til vikaradministration, booking, vagtplanlægning og drift.
 
-> **Status: afklaringsfase.** Repositoriet indeholder indtil videre kun produktretning og arkitektur. Der er ikke bygget nogen database eller applikation, og det eksisterende CRM er ikke ændret.
+> **Status: afklaringsfase.** Repositoriet indeholder indtil videre kun produktretning, arkitektur og statiske konceptskitser. Der er ikke bygget nogen database eller applikation, og det eksisterende CRM er ikke ændret.
 
 ## Start her
 
@@ -30,6 +30,18 @@ Tilkaldts egen AI-baserede platform til vikaradministration, booking, vagtplanl�
 | – | [Ordliste](docs/ordliste.md) | Fælles sprog: dansk begreb ↔ kodenavn |
 
 Diagrammerne er skrevet i Mermaid og vises direkte på GitHub.
+
+## Konceptskitser
+
+Fire skitser med opdigtede data viser den samme akutte nattevagt set fra fire sider. De er tegninger af designkonceptet – ikke skærmbilleder af et kørende system. Kildefilerne ligger i [`design/mockups/`](design/mockups/).
+
+| Disponentens arbejdsflade | Live-driftscenter |
+|---|---|
+| [![Bemanding](docs/skaermbilleder/01-bemanding.png)](docs/skaermbilleder/01-bemanding.png) | [![Live-driftscenter](docs/skaermbilleder/02-live-driftscenter.png)](docs/skaermbilleder/02-live-driftscenter.png) |
+
+| Vikarens app | Kundens app |
+|---|---|
+| [![Vikarapp](docs/skaermbilleder/03-vikarapp.png)](docs/skaermbilleder/03-vikarapp.png) | [![Kundeapp](docs/skaermbilleder/04-kundeapp.png)](docs/skaermbilleder/04-kundeapp.png) |
 
 ## Spilleregler for dette repository
 

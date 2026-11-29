@@ -1,6 +1,6 @@
 # 08 · UX og designkoncept
 
-> **Status:** Koncept til afprøvning. Skitserne er principtegninger med **fiktive data** – ikke færdigt design. Næste skridt er en klikbar prototype (afsnit 11).
+> **Status:** Koncept til afprøvning. Billederne er **konceptskitser med opdigtede data** – ikke skærmbilleder af et kørende system og ikke færdigt design. Skitserne ligger som HTML i [`design/mockups/`](../design/mockups/). Næste skridt er en klikbar prototype (afsnit 11).
 
 ## 1. Designprincipper
 
@@ -42,29 +42,15 @@ Syv arbejdsområder – navngivet efter det, man laver, ikke efter systemets tab
 
 Tre kolonner: **kø → kontekst → forløb**. Disponenten arbejder sig ned gennem køen; alt, hvad der skal bruges for at træffe beslutningen, står i midten.
 
-```
-┌───────────────────────────────────────────────────────────────────────────────────────┐
-│ Tilkaldt  I dag  BEMANDING  Mennesker  Kunder  Økonomi  Kvalitet  Indsigt   ⌘K  ✉ 3  │
-├────────────────────────┬────────────────────────────────────────┬─────────────────────┤
-│ BEHOV (12)   ⇅ Risiko  │ Egelunden · afd. Nord                  │ FORLØB              │
-│                        │ I aften 23:00–07:00 · vågen nat · SSA  │ 18:42 Bestilt (app) │
-│ ▲ 23:00 Egelunden      │ Krav: medicinhåndtering · intro        │ 18:42 3 tilbud sendt│
-│   SSA · nat    ▓▓▓░ 72%│ Pris 4.280 · Løn 2.950 · DB 31 %       │ 18:47 Maja S. afslog│
-│ ▲ 07:00 Birkehuset     │                                        │ 18:52 Frist udløber │
-│   Pædagog · dag ▓░░ 25%│ FORSLAG                      Hvorfor? ▾│                     │
-│ ○ 15:00 Solgården      │ 1 Anna K.   kender stedet · 14 vagter  │ BESKEDER            │
-│   2 pladser · 1 besat  │ 2 Jonas P.  kerneteam · ledig i aften  │ Kunde: »Gerne en,   │
-│ ○ I morgen (6)         │ 3 Sara L.   12 min. væk · intro OK     │  der kender huset«  │
-│ ○ Denne uge (31)       │ ▸ Ikke egnede (4) – se årsager         │                     │
-│                        │                                        │ [ Skriv svar … ]    │
-│ [+ Nyt behov]          │ [ Start kaskade ]  [ Tilbyd direkte ]  │                     │
-└────────────────────────┴────────────────────────────────────────┴─────────────────────┘
-```
+![Disponentens arbejdsflade: kø, kontekst og forløb](skaermbilleder/01-bemanding.png)
 
-- **Risikobjælken** viser dækningsrisikoen: sandsynligheden for, at vagten ikke besættes i tide.
-- **Økonomilinjen** viser pris, løn og dækningsbidrag *før* beslutningen.
-- **»Ikke egnede«** kan foldes ud, så disponenten ser, *hvorfor* en bestemt medarbejder ikke foreslås (fx »hviletid: mangler 2 timer«).
-- **Flere pladser** på samme behov vises samlet (»2 pladser · 1 besat«).
+- **Risikomåleren** viser dækningsrisikoen: sandsynligheden for, at vagten ikke besættes i tide. Køen er sorteret efter den.
+- **Døgnbåndet** viser, hvor på døgnet vagten ligger, og hvor langt der er til start. Stregen er »nu«.
+- **Økonomien** – pris, løn og dækningsbidrag – står der *før* beslutningen.
+- **Hver kandidat har en begrundelse**, og den øverste er foldet ud i de faktorer, der indgår i rangeringen.
+- **»Kan ikke tage vagten«** viser, *hvorfor* en bestemt medarbejder ikke foreslås (fx manglende hviletid eller et udløbet kursus).
+- **Forløbet til højre** viser, hvad der er sket – også hvad systemet selv har gjort – og et svarudkast fra assistenten, som disponenten kan sende eller rette.
+- **Flere pladser** på samme behov vises samlet (»2 pladser, 1 besat«).
 - Genveje: `J/K` næste/forrige behov · `Enter` start foreslået strategi · `T` tilbyd direkte · `M` skriv besked.
 
 ### Vagtplan – fire visninger af samme data
@@ -84,9 +70,9 @@ Profilens top besvarer det spørgsmål, disponenten faktisk stiller:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ Anna Kjær · Pædagog                              ● Klar til vagter           │
-│ Ønsker 25 t/uge · har 18 t denne uge · helst aften                           │
-│ Næste vagt: i morgen 15–23, Egelunden    Hviletid OK til kl. 07 i morgen     │
+│ Anna Kjær · Social- og sundhedsassistent         ● Klar til vagter           │
+│ Ønsker 25 t/uge · har 18 t denne uge · helst nat                             │
+│ Næste vagt: torsdag 15–23, Egelunden     Kan tage vagt i nat (hviletid OK)   │
 │ ⚠ Børneattest udløber om 21 dage                       [Tilbyd vagt] [Besked]│
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ Overblik │ Kalender │ Kompetencer og dokumenter │ Steder │ Løn │ Kvalitet │ Log│
@@ -131,32 +117,25 @@ AI-indhold er altid **tydeligt markeret**, kan altid redigeres, og kan altid bed
 
 Uddybes i [09 · Mobilapps](09-mobilapps.md). Bærende idéer:
 
-- **Vikar:** Forsiden er *næste vagt* og *tilbud til dig*. Et tilbud viser sted, tid, forventet løn, transporttid og kendskab – og kan besvares med ét tryk. Timer bekræftes med ét tryk, når vagten slutter.
-- **Kunde:** Bestilling på under 20 sekunder med skabeloner (»som sidst«). Live-status. Godkend ugens timer samlet.
-- **Akutvagt:** Køen fra afsnit 3 i lommeformat – hele akutforløbet kan klares med én hånd.
+**Vikaren:** Forsiden er *tilbud til dig* og *næste vagt*. Et tilbud viser sted, tid, forventet løn, transporttid og kendskab – og kan besvares med ét tryk. Efter vagten bekræftes timerne med ét tryk, og lønnen er forklaret linje for linje.
+
+![Vikarens app: forside, tilbud og bekræftelse af timer](skaermbilleder/03-vikarapp.png)
+
+**Kunden:** Bestilling på under 20 sekunder med »som sidst«. Prisen vises før bestilling. Status følges uden at ringe, og ugens timer godkendes samlet – kun afvigelser kræver et blik.
+
+![Kundens app: bestilling, status og godkendelse af timer](skaermbilleder/04-kundeapp.png)
+
+**Akutvagten:** Køen fra afsnit 3 i lommeformat – hele akutforløbet kan klares med én hånd. *(Ikke skitseret endnu.)*
+
+De fire skitser viser **det samme forløb** set fra fire sider: Kunden bestiller kl. 18:42, tre medarbejdere får tilbuddet, og kl. 18:51 har Anna sagt ja.
 
 ## 8. Live-driftscenter
 
 En fuldskærmsvisning til kontorets TV-skærme, som opdateres i realtid og skifter automatisk mellem scener.
 
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TILKALDT · DRIFT                    tirsdag 1. december · 14:32      ● Live  │
-├───────────────┬───────────────┬───────────────┬──────────────────────────────┤
-│ VAGTER I DAG  │ BEMANDET      │ UBESATTE      │ PÅ ARBEJDE NU                │
-│     148       │    96 %       │      6        │      41                      │
-├───────────────┴───────────────┴───────────────┴──────────────────────────────┤
-│ KRÆVER HANDLING                          │ DE NÆSTE 24 TIMER                 │
-│ ▲ 23:00 Vågen nat · SSA · Nord   8 t 28 m │ besat  ▂▃▅▇▇▆▅▃▂▂▃▅▇▇▆▅           │
-│ ▲ 07:00 Dag · pædagog · Syd     16 t 28 m │ ubesat ▁▁▁▂▁▁▁▁▁▂▃▁▁▁▁▁           │
-│ ▲ 07:00 Dag · SSA · Vest        16 t 28 m │                                  │
-├──────────────────────────────────────────┼───────────────────────────────────┤
-│ OBSERVATIONER                            │ UGEN                              │
-│ • Weekenden uge 50: 9 åbne nattevagter   │ Bemandingsgrad    97 %  ▲ 1       │
-│ • 3 attester udløber inden for 14 dage   │ Tid til besat     12 min ▼ 4      │
-│ • Akutbestillinger 30 % over normalen    │ Kendt medarbejder 71 %  ▲ 3       │
-└──────────────────────────────────────────┴───────────────────────────────────┘
-```
+![Live-driftscenter: scenen »Nu«](skaermbilleder/02-live-driftscenter.png)
+
+Skitsen viser scenen »Nu« på det mest restriktive privatlivsniveau: kun tal, faggruppe, vagttype og område. Søjlerne er bemandingen time for time det næste døgn; det røde er pladser, der mangler en medarbejder.
 
 ### Scener (skifter automatisk, fx hvert 30. sekund)
 
@@ -187,11 +166,13 @@ En `/tv`-rute i webapplikationen, vist i en browser i kiosktilstand på en lille
 
 ## 9. Visuelt udtryk
 
+- **Bærende motiv – døgnet:** Tilkaldt dækker hele døgnet, og nattevagter er en kerneydelse. Derfor er døgnet systemets visuelle idé: nat (indigo), dag (sol) og aften (skumring) er både systemets farver og vagttypernes farver, og **døgnbåndet** går igen i kø, vagtdetalje, app og driftscenter. Sovende nattevagter vises skraveret.
+- **Typografi:** Én karakterfuld skrift til overskrifter og tal, én rolig og letlæselig til brødtekst. Begge er frit licenserede. Skrifter, hvor nullet har skråstreg, er fravalgt – de kan forveksles med Ø.
 - **Tone:** Rolig, præcis, menneskelig. Systemet taler som en kompetent kollega: »Vagten er besat – Anna møder kl. 23« frem for »Status ændret til BESAT«.
 - **Farver med fast betydning:** én primærfarve til handling; grøn = i orden; gul = opmærksomhed; rød = kræver handling nu; grå = afsluttet/inaktiv.
 - **Tæthed efter rolle:** kontorets arbejdsflader er informationstætte; apps og kundeportal er luftige.
 - **Lyst og mørkt tema** – driftscenteret er mørkt som standard.
-- **Fælles designsystem med CRM** – udgangspunktet afklares ved gennemgangen af CRM (se [04](04-sammenhaeng-med-crm.md)).
+- **Fælles designsystem med CRM** – farver og skrifter i skitserne er et **forslag**. De afstemmes med Tilkaldts visuelle identitet og CRM'ets udtryk, når CRM er gennemgået (se [04](04-sammenhaeng-med-crm.md)).
 
 ## 10. Bevidste fravalg
 

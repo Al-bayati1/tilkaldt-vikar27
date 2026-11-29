@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Vikar27 – Live-driftscenter (konceptskitse)</title>
+<link rel="stylesheet" href="vikar27.css">
+</head>
+<body style="background:#14173f">
+<div class="tv">
+
+  <header class="tv-top">
+    <div class="mark"><i><b></b><b></b><b></b></i>tilkaldt <span>drift</span></div>
+    <div class="tv-clock"><span>tirsdag 1. december</span><time>18:49</time><span class="live">Opdateres løbende</span></div>
+  </header>
+
+  <section class="tv-nums">
+    <div><b>148</b><span>vagter i dag</span></div>
+    <div><b>97 %</b><span>er bemandet</span></div>
+    <div class="is-act"><b>5</b><span>mangler en medarbejder</span></div>
+    <div><b>43</b><span>er på arbejde lige nu</span></div>
+  </section>
+
+  <section class="tv-mid">
+    <div class="chart">
+      <div class="chart-head">
+        <h2>De næste 24 timer</h2>
+        <div class="legend"><span><i style="background:#c9ccf2"></i>Bemandet</span><span><i style="background:#ff8a7c"></i>Mangler</span></div>
+      </div>
+      <div class="plot" id="plot">
+        <span class="zone" style="left:1.2%;color:#f3b3c8">Aften</span>
+        <span class="zone" style="left:17.8%;color:#c9ccf2">Nat</span>
+        <span class="zone" style="left:51.1%;color:#f5dc8c">Dag, onsdag</span>
+        <span class="zone" style="left:84.4%;color:#f3b3c8">Aften</span>
+      </div>
+      <div class="hours" id="hours"></div>
+    </div>
+
+    <div class="tv-side">
+      <div>
+        <h2>Kræver handling</h2>
+        <ul class="urgent">
+          <li><time>23:00</time><div>SSA, område Nord<span class="chip chip--nat">Vågen nat</span><small>Tilbud ude hos 3, runde 1</small></div><em>4 t 11 min</em></li>
+          <li><time>23:00</time><div>Pædagog, område Syd<span class="chip chip--sov">Sovende nat</span><small>Tilbud ude hos fast team</small></div><em>4 t 11 min</em></li>
+          <li><time>07:00</time><div>SSA, område Vest<span class="chip chip--dag">Dag</span><small>2 pladser, 1 besat</small></div><em>12 t 11 min</em></li>
+        </ul>
+        <p class="urgent-more">2 mere venter, begge med lav risiko.</p>
+      </div>
+      <div>
+        <h2>Værd at vide</h2>
+        <ul class="obs">
+          <li>Weekenden i uge 50 har 9 åbne nattevagter. Det er dobbelt så mange som normalt så tidligt.</li>
+          <li>3 børneattester udløber inden for 14 dage.</li>
+          <li>Akutte bestillinger ligger 30 % over en normal tirsdag.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="tv-foot">
+    <div class="scenes"><span class="is-here">Nu</span><span>Kræver handling</span><span>Kommende</span><span>Advarsler</span><span>Udvikling</span></div>
+    <div>Viser kun tal og område. Konceptskitse med opdigtede tal.</div>
+  </footer>
+</div>
+
+<script>
+  // Opdigtede tal: pladser pr. time fra kl. 19 i dag til kl. 18 i morgen.
+  const hours = [19,20,21,22,23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+  const total = [42,42,41,40,31,30,30,30,30,30,30,31,52,54,55,55,54,54,53,52,44,44,43,43];
+  const open  = [0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1];
+  const max = 58;
+  const plot = document.getElementById('plot'), hrs = document.getElementById('hours');
+  hours.forEach((h, i) => {
+    const col = document.createElement('div');
+    col.className = 'col';
+    const filled = total[i] - open[i];
+    col.innerHTML = (open[i] ? `<u style="height:${open[i] / max * 100}%"></u>` : '') + `<b style="height:${filled / max * 100}%"></b>`;
+    plot.appendChild(col);
+    const lab = document.createElement('span');
+    lab.textContent = String(h).padStart(2, '0');
+    hrs.appendChild(lab);
+  });
+</script>
+</body>
+</html>
