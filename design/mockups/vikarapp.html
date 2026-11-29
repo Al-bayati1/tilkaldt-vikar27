@@ -4,46 +4,40 @@
 <meta charset="utf-8">
 <title>Vikar27 – Vikarens app (konceptskitse)</title>
 <link rel="stylesheet" href="vikar27.css">
-<style>
-  .on-dark { --band: linear-gradient(90deg, #e79ab4 0 17.43%, #6f75c9 17.43% 50.76%, #f2c84b 50.76% 84.1%, #e79ab4 84.1% 100%); }
-  .noon-noon { --band: linear-gradient(90deg, #f6dd8a 0 12.5%, #eeb0c4 12.5% 45.83%, #b9bdee 45.83% 79.17%, #f6dd8a 79.17% 100%); }
-</style>
+<script src="icons.js"></script>
 </head>
 <body>
 <div class="stage">
 
   <div>
     <div class="cap"><h2>Forsiden</h2><p>Tilbuddet ligger øverst og kan besvares med ét tryk.</p></div>
-    <div class="phone">
+    <div class="phone has-tabs">
       <div class="statusbar"><span>18:49</span><span>5G</span></div>
       <div class="screen">
-        <h1>Hej Anna</h1>
-        <div class="card card--offer">
-          <span class="muted">Nyt tilbud. Svar inden 18:52.</span>
+        <div><div class="date">Tirsdag 1. december</div><h1>God aften, Anna</h1></div>
+
+        <section class="card offer"><div class="box">
+          <span class="red" style="font-weight:600;font-size:13px">Nyt tilbud · Svar inden 18:52</span>
           <h2>I nat 23:00–07:00</h2>
-          <span>Egelunden, afdeling Nord. Vågen nattevagt.</span>
-          <div class="band on-dark"><div class="now" style="left:0"></div><div class="blk" style="left:17.43%;width:33.33%"></div></div>
-          <div class="pay"><span class="muted">Forventet løn før skat</span><b>1.976 kr.</b></div>
-          <div class="btns"><button class="btn">Nej tak</button><button class="btn btn--yes">Tag vagten</button></div>
-        </div>
+          <span class="muted">Egelunden, afdeling Nord · Vågen nattevagt</span>
+          <div class="band from-now"><div class="now" style="left:0"></div><div class="blk" style="left:17.43%;width:33.33%"></div></div>
+          <div class="payline"><span>Forventet løn før skat</span><b>1.976 kr.</b></div>
+          <div class="two"><span class="pill">Nej tak</span><button class="btn-primary">Tag vagten</button></div>
+        </div></section>
 
-        <div>
-          <h3>Din næste vagt</h3>
-          <div class="listrow"><div><b>Torsdag 15:00–23:00</b><small>Egelunden, afdeling Nord</small></div><span class="chip chip--aften" style="align-self:center">Aften</span></div>
-        </div>
+        <section class="card">
+          <div class="card-head"><h2>Din uge</h2><span class="strong-link">Åbn vagter</span></div>
+          <div class="item"><span class="chip chip--peach"><i data-i="sunset"></i></span><div><b>Torsdag 15:00–23:00</b><small>Egelunden, afdeling Nord · Aften</small></div></div>
+          <div class="item item--plain" style="display:block"><b>18 af dine ønskede 25 timer</b><div class="meter"><b style="width:72%"></b></div></div>
+        </section>
 
-        <div>
-          <h3>Denne uge</h3>
-          <div class="listrow" style="display:block"><b>18 af dine ønskede 25 timer</b><div class="meter"><b style="width:72%"></b></div></div>
-        </div>
-
-        <div>
-          <h3>Ledige vagter, der passer dig</h3>
-          <div class="listrow"><div><b>Fredag 23:00–07:00</b><small>Lindehaven</small></div><span class="chip chip--sov" style="align-self:center">Sovende nat</span></div>
-          <div class="listrow"><div><b>Lørdag 07:00–15:00</b><small>Solgården</small></div><span class="chip chip--dag" style="align-self:center">Dag</span></div>
-        </div>
+        <section class="card">
+          <div class="card-head"><h2>Ledige vagter til dig</h2><span class="strong-link">Se alle 6</span></div>
+          <div class="item"><span class="chip chip--sov"><i data-i="bed"></i></span><div><b>Fredag 23:00–07:00</b><small>Pilehuset · Sovende nat</small></div></div>
+          <div class="item"><span class="chip chip--yellow"><i data-i="sun"></i></span><div><b>Lørdag 07:00–15:00</b><small>Kastaniehuset · Dag</small></div></div>
+        </section>
       </div>
-      <div class="tabbar"><span class="is-here">Hjem</span><span>Vagter</span><span>Ledige</span><span>Løn</span><span>Profil</span></div>
+      <div class="tabs"><span class="is-here"><i data-i="house"></i>Hjem</span><span><i data-i="calendar-days"></i>Vagter</span><span><i data-i="search"></i>Ledige</span><span><i data-i="wallet"></i>Løn</span><span><i data-i="user-round"></i>Profil</span></div>
     </div>
   </div>
 
@@ -52,24 +46,23 @@
     <div class="phone">
       <div class="statusbar"><span>18:49</span><span>5G</span></div>
       <div class="screen">
-        <h1>Vågen nattevagt i nat</h1>
-        <div class="deadline"><span>Svar inden 18:52</span><span>3 min tilbage</span></div>
+        <div><div class="date red" style="font-weight:600">Svar inden 18:52 · 3 min tilbage</div><h1>Vågen nattevagt i nat</h1></div>
 
-        <div class="bigband">
-          <div class="band noon-noon"><div class="now" style="left:28.4%"></div><div class="blk" style="left:45.83%;width:33.33%"></div></div>
+        <section class="card"><div class="box">
+          <div class="band noon-noon" style="margin-top:6px"><div class="now" style="left:28.4%"></div><div class="blk" style="left:45.83%;width:33.33%"></div></div>
           <div class="ticks"><span>12</span><span>18</span><span>00</span><span>06</span><span>12</span></div>
-        </div>
+        </div></section>
 
-        <div>
-          <div class="listrow"><div><b>23:00–07:00, 8 timer</b><small>Aftenvagten giver overlevering, når du møder</small></div></div>
-          <div class="listrow"><div><b>Bostedet Egelunden, afdeling Nord</b><small>12 min. i bil hjemmefra</small></div></div>
-          <div class="listrow"><div><b>Du kender stedet</b><small>14 vagter her, senest 24. november</small></div></div>
-          <div class="listrow"><div><b>1.976 kr. før skat</b><small>Grundløn 1.640 kr. og nattillæg 336 kr. Feriepenge og pension kommer oveni.</small></div></div>
-        </div>
+        <section class="card">
+          <div class="item"><span class="chip chip--purple"><i data-i="moon"></i></span><div><b>23:00–07:00, 8 timer</b><small>Aftenvagten giver overlevering, når du møder</small></div></div>
+          <div class="item"><span class="chip chip--green"><i data-i="map-pin"></i></span><div><b>Bostedet Egelunden, afdeling Nord</b><small>12 min. i bil hjemmefra</small></div></div>
+          <div class="item"><span class="chip chip--peach"><i data-i="handshake"></i></span><div><b>Du kender stedet</b><small>14 vagter her, senest 24. november</small></div></div>
+          <div class="item"><span class="chip chip--yellow"><i data-i="banknote"></i></span><div><b>1.976 kr. før skat</b><small>Grundløn 1.640 kr. og nattillæg 336 kr.</small></div></div>
+        </section>
 
         <div class="cta">
-          <button class="btn btn--primary">Tag vagten</button>
-          <button class="btn">Nej tak</button>
+          <button class="btn-primary wide">Tag vagten</button>
+          <span class="pill wide">Nej tak</span>
           <p>Et nej påvirker ikke dine fremtidige tilbud.</p>
         </div>
       </div>
@@ -78,31 +71,31 @@
 
   <div>
     <div class="cap"><h2>Efter vagten</h2><p>Timerne bekræftes med ét tryk, og lønnen er forklaret.</p></div>
-    <div class="phone">
+    <div class="phone has-tabs">
       <div class="statusbar"><span>07:02</span><span>5G</span></div>
       <div class="screen">
-        <h1>Tak for i nat</h1>
-        <div class="card">
-          <span class="muted">Egelunden, afdeling Nord</span>
-          <div class="listrow" style="border:0;padding-bottom:12px"><div><b>Planlagt 23:00–07:00</b><small>Passer tiderne?</small></div><b>8 timer</b></div>
-          <div class="cta" style="padding:0;margin:0"><button class="btn btn--primary">Ja, bekræft 8 timer</button><button class="btn">Nej, jeg vil rette tiderne</button></div>
-        </div>
+        <div><div class="date">Onsdag 2. december</div><h1>Tak for i nat</h1></div>
 
-        <div>
-          <h3 style="margin-bottom:8px">Sådan er lønnen regnet ud</h3>
-          <div class="calc">
-            <div><span>Grundløn, 8 timer<small>23:00–07:00 à 205 kr.</small></span><b>1.640 kr.</b></div>
-            <div><span>Nattillæg, 7 timer<small>23:00–06:00 à 48 kr.</small></span><b>336 kr.</b></div>
-            <div class="sum"><span>Løn før skat</span><b>1.976 kr.</b></div>
-          </div>
-        </div>
+        <section class="card">
+          <div class="item"><span class="chip chip--purple"><i data-i="moon"></i></span><div><b>Planlagt 23:00–07:00</b><small>Egelunden, afdeling Nord</small></div><div class="side"><b>8 timer</b></div></div>
+          <div class="box" style="padding-top:4px;display:grid;gap:8px"><button class="btn-primary wide">Ja, bekræft 8 timer</button><span class="pill wide">Nej, jeg vil rette tiderne</span></div>
+        </section>
 
-        <div>
-          <h3 style="margin-bottom:8px">Hvordan var overleveringen?</h3>
-          <div class="quick"><span>God</span><span>Mangelfuld</span><span>Jeg fik ingen</span></div>
-        </div>
+        <section class="card">
+          <div class="card-head"><h2>Sådan er lønnen regnet ud</h2></div>
+          <ul class="calc">
+            <li><span>Grundløn, 8 timer<small>23:00–07:00 à 205 kr.</small></span><b>1.640 kr.</b></li>
+            <li><span>Nattillæg, 7 timer<small>23:00–06:00 à 48 kr.</small></span><b>336 kr.</b></li>
+            <li class="sum"><span style="font-weight:600">Løn før skat</span><b>1.976 kr.</b></li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Hvordan var overleveringen?</h2></div>
+          <div class="box quick" style="padding-top:2px"><span class="pill">God</span><span class="pill">Mangelfuld</span><span class="pill">Jeg fik ingen</span></div>
+        </section>
       </div>
-      <div class="tabbar"><span class="is-here">Hjem</span><span>Vagter</span><span>Ledige</span><span>Løn</span><span>Profil</span></div>
+      <div class="tabs"><span class="is-here"><i data-i="house"></i>Hjem</span><span><i data-i="calendar-days"></i>Vagter</span><span><i data-i="search"></i>Ledige</span><span><i data-i="wallet"></i>Løn</span><span><i data-i="user-round"></i>Profil</span></div>
     </div>
   </div>
 

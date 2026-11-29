@@ -4,197 +4,209 @@
 <meta charset="utf-8">
 <title>Vikar27 – Bemanding (konceptskitse)</title>
 <link rel="stylesheet" href="vikar27.css">
+<script src="icons.js"></script>
 <style>
-  /* Døgnbåndets inddeling regnet fra »nu« (18:49) og 24 timer frem */
-  .from-now { --band: linear-gradient(90deg, #eeb0c4 0 17.43%, #b9bdee 17.43% 50.76%, #f6dd8a 50.76% 84.1%, #eeb0c4 84.1% 100%); }
   /* Døgnbåndet fra kl. 12 i dag til kl. 12 i morgen */
-  .noon-noon { --band: linear-gradient(90deg, #f6dd8a 0 12.5%, #eeb0c4 12.5% 45.83%, #b9bdee 45.83% 79.17%, #f6dd8a 79.17% 100%); }
+  .noon-noon { --band: linear-gradient(90deg, var(--b-dag) 0 12.5%, var(--b-aften) 12.5% 45.83%, var(--b-nat) 45.83% 79.17%, var(--b-dag) 79.17% 100%); }
+  .chip--rose { background: #fde3ea; color: #a12a52; }
+  .chip--teal { background: #dcf2f3; color: #0f6a73; }
 </style>
 </head>
 <body>
 <div class="desk">
 
-  <header class="top">
-    <div class="mark"><i><b></b><b></b><b></b></i>tilkaldt</div>
-    <nav>
-      <a>I dag</a><a class="is-here">Bemanding</a><a>Mennesker</a><a>Kunder</a><a>Økonomi</a><a>Kvalitet</a><a>Indsigt</a>
+  <header class="shell">
+    <div class="logo">Tilk<span class="heart"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><b>a</b></span>ldt</div>
+    <nav class="nav">
+      <a><span class="chip chip--sm chip--peach"><i data-i="sun"></i></span>I dag</a>
+      <a class="is-here"><span class="chip chip--sm chip--rose"><i data-i="calendar-clock"></i></span>Bemanding</a>
+      <a><span class="chip chip--sm chip--teal"><i data-i="users"></i></span>Vikarer</a>
+      <a><span class="chip chip--sm chip--green"><i data-i="building-2"></i></span>Partnere</a>
+      <a><span class="chip chip--sm chip--blue"><i data-i="mail"></i></span>Indbakke</a>
+      <a><span class="chip chip--sm chip--purple"><i data-i="chart-column"></i></span>Indsigt</a>
     </nav>
-    <div class="ask"><span>Søg, eller spørg assistenten</span><kbd>Ctrl K</kbd></div>
-    <div class="inbox">Indbakke<b>3</b></div>
-    <div class="avatar">LN</div>
+    <div class="tools">
+      <div class="search"><i data-i="search"></i>Søg eller gå til …<span class="kbd">Ctrl K</span></div>
+      <span class="assistant">R</span>
+      <span class="round"><i data-i="bell"></i></span>
+      <button class="btn-primary"><i data-i="plus"></i>Opret ny</button>
+      <span class="me">LN</span>
+    </div>
   </header>
+  <nav class="subnav">
+    <a class="is-here"><i data-i="list-checks"></i>Behov</a>
+    <a><i data-i="calendar-days"></i>Vagtplan</a>
+    <a><i data-i="route"></i>Indsatser</a>
+    <a><i data-i="history"></i>Besatte vagter</a>
+  </nav>
 
-  <main class="work">
-
-    <aside class="queue">
-      <div class="queue-head">
-        <h2>Åbne behov</h2>
-        <span class="muted">Højeste risiko først</span>
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="date">Tirsdag 1. december, kl. 18:49</div>
+        <h1>5 vagter mangler en medarbejder</h1>
+        <p>Én har høj risiko for ikke at blive besat i tide. Tilbud er ude hos 6 vikarer.</p>
       </div>
+      <div class="tune"><i data-i="sliders-horizontal"></i>Tilpas</div>
+    </div>
 
-      <div class="group"><span>I nat</span><span>2</span></div>
-      <div class="need is-open">
-        <time>23:00</time>
-        <div class="where">Egelunden, Nord <span class="risk risk--high"><span><b style="width:72%"></b></span>72 %</span></div>
-        <div class="what"><span class="chip chip--nat">Vågen nat</span>SSA</div>
-        <div class="band from-now"><div class="blk" style="left:17.43%;width:33.33%"></div></div>
-      </div>
-      <div class="need">
-        <time>23:00</time>
-        <div class="where">Lindehaven <span class="risk risk--mid"><span><b style="width:35%"></b></span>35 %</span></div>
-        <div class="what"><span class="chip chip--sov">Sovende nat</span>Pædagog</div>
-        <div class="band from-now"><div class="blk" style="left:17.43%;width:33.33%"></div></div>
-      </div>
+    <div class="cols">
 
-      <div class="group"><span>I morgen</span><span>3</span></div>
-      <div class="need">
-        <time>07:00</time>
-        <div class="where">Solgården <span class="risk risk--mid"><span><b style="width:41%"></b></span>41 %</span></div>
-        <div class="what"><span class="chip chip--dag">Dag</span>SSA, 2 pladser, 1 besat</div>
-        <div class="band from-now"><div class="blk blk--dag" style="left:50.76%;width:33.33%"></div></div>
-      </div>
-      <div class="need">
-        <time>07:00</time>
-        <div class="where">Birkehuset <span class="risk"><span><b style="width:25%"></b></span>25 %</span></div>
-        <div class="what"><span class="chip chip--dag">Dag</span>Pædagog</div>
-        <div class="band from-now"><div class="blk blk--dag" style="left:50.76%;width:33.33%"></div></div>
-      </div>
-      <div class="need">
-        <time>15:00</time>
-        <div class="where">Egelunden, Syd <span class="risk"><span><b style="width:12%"></b></span>12 %</span></div>
-        <div class="what"><span class="chip chip--aften">Aften</span>Pædagogisk assistent</div>
-        <div class="band from-now"><div class="blk blk--aften" style="left:84.1%;width:15.9%;border-radius:4px 0 0 4px"></div></div>
-      </div>
+      <div class="stack">
+        <section class="card">
+          <div class="card-head"><h2>Åbne behov</h2><span class="hint">Højeste risiko først</span></div>
 
-      <div class="fold"><span>Torsdag</span><span>6</span></div>
-      <div class="fold"><span>Resten af ugen</span><span>31</span></div>
-
-      <button class="btn btn--primary new">Nyt behov <kbd>N</kbd></button>
-    </aside>
-
-    <section class="ctx">
-      <div class="ctx-head">
-        <div>
-          <h1>Egelunden, afdeling Nord</h1>
-          <p>I nat 23:00–07:00. Vågen nattevagt, social- og sundhedsassistent.</p>
-        </div>
-        <div class="meta">
-          <span class="chip chip--akut">Akut</span><br>
-          Bestilt 18:42 i kundeappen
-        </div>
-      </div>
-
-      <div class="clock">
-        <div class="clock-row">
-          <strong>Starter om 4 timer og 11 minutter</strong>
-          <span class="risk risk--high">Risiko for ubesat vagt<span style="width:90px"><b style="width:72%"></b></span>72 %</span>
-        </div>
-        <div class="band noon-noon">
-          <div class="now" style="left:28.4%"></div>
-          <div class="blk" style="left:45.83%;width:33.33%"></div>
-        </div>
-        <div class="ticks"><span>12</span><span>15</span><span>18</span><span>21</span><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span></div>
-      </div>
-
-      <div class="facts">
-        <div>
-          <h3>Stedet kræver</h3>
-          <div class="chips">
-            <span class="chip chip--plain">Autorisation som SSA</span>
-            <span class="chip chip--plain">Medicinhåndtering</span>
-            <span class="chip chip--plain">Introduceret til stedet</span>
-            <span class="chip chip--plain">Straffeattest set</span>
+          <div class="group">I nat <span>2</span></div>
+          <div class="item is-open">
+            <span class="chip chip--purple"><i data-i="moon"></i></span>
+            <div><b>Egelunden, Nord</b><small>23:00–07:00 · Vågen nat · SSA</small></div>
+            <div class="side"><span class="risk risk--high"><u><b style="width:72%"></b></u>72 %</span></div>
           </div>
-        </div>
-        <div>
-          <h3>Økonomi, før vagten besættes</h3>
-          <div class="money">
-            <div><span>Kundepris</span><b>2.880 kr.</b></div>
-            <div><span>Løn</span><b>1.976 kr.</b></div>
-            <div><span>Dækningsbidrag</span><b>31 %</b></div>
+          <div class="item">
+            <span class="chip chip--sov"><i data-i="bed"></i></span>
+            <div><b>Pilehuset</b><small>23:00–07:00 · Sovende nat · Pædagog</small></div>
+            <div class="side"><span class="risk risk--mid"><u><b style="width:35%"></b></u>35 %</span></div>
           </div>
-        </div>
-      </div>
 
-      <div class="cands">
-        <div class="cands-head">
-          <h3>Første runde: de tre bedst egnede</h3>
-          <button class="btn btn--quiet">Sådan rangeres der</button>
-        </div>
-
-        <div class="cand">
-          <span class="rank">1</span><span class="avatar">AK</span>
-          <div class="who"><b>Anna Kjær</b> <span>SSA</span><div class="why">Kender stedet fra 14 vagter. Ledig i nat og ønsker nattevagter.</div></div>
-          <div class="state"><span class="chip chip--ok">Har set tilbuddet</span><small>18:44, svarfrist 18:52</small></div>
-          <div class="why-panel">
-            <div class="factor"><span>Kendskab</span><b>14 vagter her</b><i><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></i></div>
-            <div class="factor"><span>Egne ønsker</span><b>Nat, 25 t/uge</b><i><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></i></div>
-            <div class="factor"><span>Timer denne uge</span><b>18 af 25</b><i><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></i></div>
-            <div class="factor"><span>Transport</span><b>12 min.</b><i><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></i></div>
-            <div class="factor"><span>Hviletid</span><b>Overholdt</b><i><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></i></div>
+          <div class="group">I morgen <span>3</span></div>
+          <div class="item">
+            <span class="chip chip--yellow"><i data-i="sun"></i></span>
+            <div><b>Kastaniehuset</b><small>07:00–15:00 · Dag · SSA · 1 af 2 besat</small></div>
+            <div class="side"><span class="risk risk--mid"><u><b style="width:41%"></b></u>41 %</span></div>
           </div>
-        </div>
+          <div class="item">
+            <span class="chip chip--yellow"><i data-i="sun"></i></span>
+            <div><b>Birkehuset</b><small>07:00–15:00 · Dag · Pædagog</small></div>
+            <div class="side"><span class="risk"><u><b style="width:25%"></b></u>25 %</span></div>
+          </div>
+          <div class="item">
+            <span class="chip chip--peach"><i data-i="sunset"></i></span>
+            <div><b>Egelunden, Syd</b><small>15:00–23:00 · Aften · Pæd. assistent</small></div>
+            <div class="side"><span class="risk"><u><b style="width:12%"></b></u>12 %</span></div>
+          </div>
 
-        <div class="cand">
-          <span class="rank">2</span><span class="avatar">JP</span>
-          <div class="who"><b>Jonas Pedersen</b> <span>SSA</span><div class="why">Afløser i husets faste team. Har 22 af ønskede 30 timer i denne uge.</div></div>
-          <div class="state"><span class="chip chip--warn">Ikke set endnu</span><small>Sms sendt 18:47</small></div>
-        </div>
+          <div class="group" style="padding-bottom:14px;justify-content:space-between">Torsdag <span>6</span></div>
+          <div class="group" style="padding-bottom:16px;justify-content:space-between;border-top:1px solid var(--line)">Resten af ugen <span>31</span></div>
+        </section>
 
-        <div class="cand is-out">
-          <span class="rank">3</span><span class="avatar">MS</span>
-          <div class="who"><b>Maja Sørensen</b> <span>SSA</span><div class="why">Introduceret i oktober, 6 vagter her.</div></div>
-          <div class="state"><span class="chip chip--plain">Sagde nej tak</span><small>18:47</small></div>
-        </div>
+        <section class="card">
+          <div class="card-head"><h2>Nøgletal</h2><span class="strong-link">Åbn rapport</span></div>
+          <div class="pad">
+            <ul class="kv">
+              <li>Vagter i dag <b>148</b></li>
+              <li>Bemandet <b>97 %</b></li>
+              <li>Tid fra bestilling til besat vagt <b>12 min</b></li>
+              <li>Besat med en vikar, der kender stedet <b>71 %</b></li>
+            </ul>
+            <p class="muted" style="font-size:12px;margin-top:10px">Tiden er medianen for dagens akutte bestillinger.</p>
+          </div>
+        </section>
+      </div>
 
-        <div class="round"><span>Næste runde, hvis ingen har sagt ja kl. 18:52</span><span>Sara Lund og 4 andre</span></div>
-        <div class="cand is-next">
-          <span class="rank">4</span><span class="avatar">SL</span>
-          <div class="who"><b>Sara Lund</b> <span>SSA</span> <span class="why">Introduceret i september, 3 vagter her. 9 min. væk.</span></div>
-          <div class="state muted">Venter</div>
-        </div>
-        <div class="excluded">
-          <b>4 kan ikke tage vagten</b>
-          <ul>
-            <li>Peter Holm mangler 2 timers hvile før vagtstart</li>
-            <li>Lise Bang: kursus i medicinhåndtering udløb 12. november</li>
-            <li>Noah Friis er ikke introduceret til stedet</li>
-            <li>Ida Krogh har en vagt på Solgården til kl. 23:30</li>
-          </ul>
+      <div class="stack">
+        <section class="card">
+          <div class="card-head"><h2>Egelunden, afdeling Nord</h2><span class="hint">Tastatur: J og K flytter · E udfører · T tilbyder direkte</span></div>
+          <div class="pad" style="padding-bottom:16px;color:var(--ink-lead)">I nat 23:00–07:00 · Vågen nattevagt · Social- og sundhedsassistent · <span class="red" style="font-weight:600">Akut</span> · Bestilt 18:42 i appen</div>
+
+          <div class="clock">
+            <div class="clock-row"><b>Starter om 4 timer og 11 minutter</b><span class="risk risk--high">Risiko for ubesat vagt <u style="width:90px"><b style="width:72%"></b></u>72 %</span></div>
+            <div class="band noon-noon"><div class="now" style="left:28.4%"></div><div class="blk" style="left:45.83%;width:33.33%"></div></div>
+            <div class="ticks"><span>12</span><span>15</span><span>18</span><span>21</span><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span></div>
+          </div>
+
+          <div class="pad" style="padding-top:18px;padding-bottom:0">
+            <div class="cells" style="grid-template-columns:repeat(4,1fr)">
+              <div><b>2.880 kr.</b><span>Pris til partneren</span></div>
+              <div><b>1.976 kr.</b><span>Løn til vikaren</span></div>
+              <div><b>31 %</b><span>Dækningsbidrag</span></div>
+              <div><b>8 af 12</b><span>Egnede er ledige</span></div>
+            </div>
+          </div>
+          <div class="tags" style="padding-bottom:20px"><span class="lead">Stedet kræver</span><span class="tag">Autorisation som SSA</span><span class="tag">Medicinhåndtering</span><span class="tag">Introduceret til stedet</span><span class="tag">Straffeattest set</span></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Tilbuddet er ude hos tre</h2><span class="hint">Runde 1 af 3 · Udvides automatisk kl. 18:52</span></div>
+
+          <div class="group">Første runde <span>3</span></div>
+          <div class="item">
+            <span class="chip chip--who">AK</span>
+            <div><b>Anna Kjær</b><small>SSA · Kender stedet fra 14 vagter · Ledig i nat og ønsker nattevagter</small></div>
+            <div class="side"><span class="ok" style="font-weight:600">Har set tilbuddet 18:44</span><span class="pill"><i data-i="phone"></i>Ring</span><i data-i="chevron-down" style="transform:rotate(180deg)"></i></div>
+            <div class="why">
+              <div class="cells">
+                <div><span>Kendskab</span><b>14 vagter her</b><div class="dots"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></div></div>
+                <div><span>Egne ønsker</span><b>Nat, 25 t/uge</b><div class="dots"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></div></div>
+                <div><span>Timer denne uge</span><b>18 af 25</b><div class="dots"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></div></div>
+                <div><span>Transport</span><b>12 min.</b><div class="dots"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></div></div>
+                <div><span>Hviletid</span><b>Overholdt</b><div class="dots"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <span class="chip chip--who">JP</span>
+            <div><b>Jonas Pedersen</b><small>SSA · Afløser i husets faste team · Har 22 af ønskede 30 timer i denne uge</small></div>
+            <div class="side"><span class="muted">Ikke set · Sms sendt 18:47</span><span class="pill"><i data-i="phone"></i>Ring</span><i data-i="chevron-down"></i></div>
+          </div>
+          <div class="item" style="opacity:.6">
+            <span class="chip chip--who">MS</span>
+            <div><b>Maja Sørensen</b><small>SSA · Introduceret i oktober, 6 vagter her</small></div>
+            <div class="side"><span class="muted">Sagde nej tak 18:47</span><i data-i="chevron-down"></i></div>
+          </div>
+
+          <div class="group">Næste runde <span>5</span></div>
+          <div class="item">
+            <span class="chip chip--who">SL</span>
+            <div><b>Sara Lund og 4 andre</b><small>Får tilbuddet kl. 18:52, hvis ingen har sagt ja</small></div>
+            <div class="side"><span class="pill">Se alle</span><i data-i="chevron-down"></i></div>
+          </div>
+
+          <div class="group">Kan ikke tage vagten <span>4</span></div>
+          <div class="cant">
+            <span><b>Peter Holm</b> mangler 2 timers hvile før vagtstart</span>
+            <span><b>Lise Bang</b>: kursus i medicinhåndtering udløb 12. nov.</span>
+            <span><b>Noah Friis</b> er ikke introduceret til stedet</span>
+            <span><b>Ida Krogh</b> har en vagt på Kastaniehuset til 23:30</span>
+          </div>
+
+          <div class="foot">
+            <p><b>Ingen har sagt ja endnu.</b> Anna har set tilbuddet.</p>
+            <span class="pill" style="padding:10px 16px;font-size:14px">Tilbyd direkte <span class="kbd">T</span></span>
+            <button class="btn-primary">Udvid til næste runde nu <span class="kbd">E</span></button>
+          </div>
+        </section>
+
+        <div class="split">
+          <section class="card">
+            <div class="card-head"><h2>Forløb</h2></div>
+            <ol class="tl">
+              <li><time>18:42</time><div>Bestilt i appen<small>Afdelingsleder, Egelunden Nord</small></div></li>
+              <li><time>18:42</time><div>Tilbud sendt til 3<small>Startet automatisk efter aftalen</small></div></li>
+              <li><time>18:44</time><div>Anna Kjær har set tilbuddet</div></li>
+              <li><time>18:47</time><div>Maja Sørensen sagde nej tak</div></li>
+              <li><time>18:47</time><div>Sms sendt til Jonas Pedersen<small>Notifikationen blev ikke åbnet</small></div></li>
+            </ol>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Beskeder med Egelunden</h2></div>
+            <div class="bubble"><small>Egelunden Nord · 18:43</small>Gerne en, der kender huset.</div>
+            <div class="draft">
+              <span class="assistant">R</span>
+              <div>
+                <small>Udkast fra Roberta</small>
+                Vi har spurgt tre medarbejdere, som alle kender Egelunden. I får besked, så snart en af dem har sagt ja.
+                <div class="acts"><button class="btn-primary">Send</button><span class="pill">Ret</span></div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
 
-      <div class="actions">
-        <div class="status"><b>Runde 1 af 3 er i gang.</b> Udvides automatisk kl. 18:52.</div>
-        <button class="btn">Ring til Anna</button>
-        <button class="btn">Tilbyd direkte <kbd>T</kbd></button>
-        <button class="btn btn--primary">Udvid til næste runde nu <kbd>Enter</kbd></button>
-      </div>
-    </section>
-
-    <aside class="flow">
-      <h2>Forløb</h2>
-      <ol class="tl">
-        <li><time>18:42</time><div>Bestilt i kundeappen<small>Afdelingsleder, Egelunden Nord</small></div></li>
-        <li class="is-sys"><time>18:42</time><div>Tilbud sendt til 3<small>Startet automatisk efter aftale med kunden</small></div></li>
-        <li><time>18:44</time><div>Anna Kjær har set tilbuddet</div></li>
-        <li><time>18:47</time><div>Maja Sørensen sagde nej tak</div></li>
-        <li class="is-warn"><time>18:47</time><div>Sms sendt til Jonas Pedersen<small>Notifikationen blev ikke åbnet</small></div></li>
-      </ol>
-
-      <div class="msgs">
-        <h2>Beskeder med kunden</h2>
-        <div class="bubble"><small>Egelunden Nord, 18:43</small>Gerne en, der kender huset.</div>
-        <div class="draft">
-          <small>Udkast fra assistenten</small>
-          Vi har spurgt tre medarbejdere, som alle kender Egelunden. I får besked, så snart en af dem har sagt ja.
-          <div><button class="btn btn--primary">Send</button><button class="btn">Ret</button></div>
-        </div>
-      </div>
-    </aside>
-
+    </div>
   </main>
 
+  <div class="ask"><span class="assistant">R</span>Spørg Roberta eller giv en opgave …<span class="send"><i data-i="arrow-up"></i></span></div>
   <div class="sketchnote">Konceptskitse med opdigtede navne, steder og beløb. Ikke et kørende system.</div>
 </div>
 </body>

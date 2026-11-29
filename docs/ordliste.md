@@ -7,7 +7,7 @@
 | Lejer | `tenant` | Den virksomhed, der driver systemet (Tilkaldt ApS). Forbereder flerkundedrift. |
 | Person | `person` | Ét menneske, uanset roller (vikar, kandidat, kontaktperson, intern bruger). |
 | Bruger | `user_account` | En persons login og adgang. |
-| Kunde | `customer` | Juridisk enhed, der køber ydelser (kommune, privat tilbud). Ejes af den fælles kerne/CRM. |
+| Kunde / partner | `customer` | Juridisk enhed, der køber ydelser (kommune, privat tilbud). Ejes af den fælles kerne/CRM. I CRM'ets brugerflade hedder de *partnere* eller *samarbejdspartnere*; Vikar27's brugerflade bør bruge samme ord. |
 | Afdeling / arbejdssted | `department` / `workplace` | Det sted, hvor arbejdet udføres og faktureres til. Afdelingen er CRM-begrebet; arbejdsstedsprofilen er Vikar27's udvidelse (krav, praktik, intro). |
 | Kontaktperson | `contact` | Person hos kunden med en rolle (bestiller, godkender, økonomi). |
 | Samarbejdsaftale | `agreement` | Aftalegrundlaget med kunden: vilkår, aflysningsregler, godkendelsesregler, faktureringsregler. |
@@ -45,5 +45,6 @@
 | Beregningsspor | `calculation_trace` | Forklaringen bag en linje: regel, version, sats, tidsinterval. |
 | Periode | `period` | Løn- eller faktureringsperiode, der kan låses. |
 | Driftsadvarsel | `ops_alert` | Systemgenereret advarsel om noget, der truer driften. |
+| Roberta | – | Navnet på assistenten i CRM'ets brugerflade. Samme assistent bruges i Vikar27. |
 | AI-forslag | `ai_suggestion` | Et forslag fra AI med begrundelse og brugerens efterfølgende beslutning. |
 | Revisionsspor | `audit_log` | Uforanderlig log over, hvem der har set eller ændret hvad. |

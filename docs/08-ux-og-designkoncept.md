@@ -19,7 +19,7 @@
 
 ## 2. Navigation
 
-Syv arbejdsområder – navngivet efter det, man laver, ikke efter systemets tabeller.
+Syv arbejdsområder – navngivet efter det, man laver, ikke efter systemets tabeller. De vises i **CRM'ets egen pilleformede topmenu**, så CRM og Vikar27 opleves som ét system. Menuen er **rollebaseret**: En disponent ser Bemanding og Vikarer, en sælger ser Salg – ingen ser flere punkter, end de bruger.
 
 | Område | Indhold | Primær bruger |
 |---|---|---|
@@ -35,8 +35,8 @@ Syv arbejdsområder – navngivet efter det, man laver, ikke efter systemets tab
 
 - **Kommandopalette (⌘K / Ctrl+K):** søg, navigér, udfør – og spørg assistenten – fra samme felt.
 - **»+ Nyt behov«:** hurtigste vej til en bestilling, fra enhver skærm.
-- **Indbakke:** beskeder, godkendelser og AI-forslag, der venter.
-- **Programskifter:** ét klik til CRM med bevaret kontekst.
+- **Indbakke:** beskeder, godkendelser og forslag fra assistenten, der venter.
+- **Roberta:** CRM'ets assistent følger med over i Vikar27 – samme navn, samme spørgefelt nederst på siden.
 
 ## 3. Bemanding – disponentens arbejdsflade
 
@@ -49,9 +49,9 @@ Tre kolonner: **kø → kontekst → forløb**. Disponenten arbejder sig ned gen
 - **Økonomien** – pris, løn og dækningsbidrag – står der *før* beslutningen.
 - **Hver kandidat har en begrundelse**, og den øverste er foldet ud i de faktorer, der indgår i rangeringen.
 - **»Kan ikke tage vagten«** viser, *hvorfor* en bestemt medarbejder ikke foreslås (fx manglende hviletid eller et udløbet kursus).
-- **Forløbet til højre** viser, hvad der er sket – også hvad systemet selv har gjort – og et svarudkast fra assistenten, som disponenten kan sende eller rette.
+- **Forløbet og beskederne nederst** viser, hvad der er sket – også hvad systemet selv har gjort – og et svarudkast fra Roberta, som disponenten kan sende eller rette.
 - **Flere pladser** på samme behov vises samlet (»2 pladser, 1 besat«).
-- Genveje: `J/K` næste/forrige behov · `Enter` start foreslået strategi · `T` tilbyd direkte · `M` skriv besked.
+- **Genveje som i CRM:** `J` og `K` flytter · `Enter` åbner · `E` udfører den foreslåede handling · `S` udsætter. Dertil `T` for at tilbyde direkte.
 
 ### Vagtplan – fire visninger af samme data
 
@@ -121,9 +121,9 @@ Uddybes i [09 · Mobilapps](09-mobilapps.md). Bærende idéer:
 
 ![Vikarens app: forside, tilbud og bekræftelse af timer](skaermbilleder/03-vikarapp.png)
 
-**Kunden:** Bestilling på under 20 sekunder med »som sidst«. Prisen vises før bestilling. Status følges uden at ringe, og ugens timer godkendes samlet – kun afvigelser kræver et blik.
+**Partneren (kunden):** Bestilling på under 20 sekunder med »som sidst«. Prisen vises før bestilling. Status følges uden at ringe, og ugens timer godkendes samlet – kun afvigelser kræver et blik.
 
-![Kundens app: bestilling, status og godkendelse af timer](skaermbilleder/04-kundeapp.png)
+![Partnerens app: bestilling, status og godkendelse af timer](skaermbilleder/04-kundeapp.png)
 
 **Akutvagten:** Køen fra afsnit 3 i lommeformat – hele akutforløbet kan klares med én hånd. *(Ikke skitseret endnu.)*
 
@@ -166,13 +166,14 @@ En `/tv`-rute i webapplikationen, vist i en browser i kiosktilstand på en lille
 
 ## 9. Visuelt udtryk
 
-- **Bærende motiv – døgnet:** Tilkaldt dækker hele døgnet, og nattevagter er en kerneydelse. Derfor er døgnet systemets visuelle idé: nat (indigo), dag (sol) og aften (skumring) er både systemets farver og vagttypernes farver, og **døgnbåndet** går igen i kø, vagtdetalje, app og driftscenter. Sovende nattevagter vises skraveret.
-- **Typografi:** Én karakterfuld skrift til overskrifter og tal, én rolig og letlæselig til brødtekst. Begge er frit licenserede. Skrifter, hvor nullet har skråstreg, er fravalgt – de kan forveksles med Ø.
+- **CRM'ets stil er udgangspunktet.** Skitserne følger siden »I dag« i CRM'et: baggrund, der toner fra fersken til lys blågrå; hvide kort med store runde hjørner og blød skygge; pilleformet menu med farvede ikoner; blå hovedknap og hvide pilleknapper; rød tekst til det, der haster.
+- **Døgnbåndet er Vikar27's eget bidrag:** en smal bjælke, der viser, hvor på døgnet en vagt ligger. Den bruger de samme pasteller som menuens ikoner – gul for dag, fersken for aften, lilla for nat – og sovende nattevagter er skraverede.
+- **Typografi:** Bricolage Grotesque til overskrifter og tal, Figtree til tekst – aflæst fra CRM-skærmbilledet ved at sammenligne med 26 skrifter.
 - **Tone:** Rolig, præcis, menneskelig. Systemet taler som en kompetent kollega: »Vagten er besat – Anna møder kl. 23« frem for »Status ændret til BESAT«.
-- **Farver med fast betydning:** én primærfarve til handling; grøn = i orden; gul = opmærksomhed; rød = kræver handling nu; grå = afsluttet/inaktiv.
+- **Farver med fast betydning:** blå = handling og valg; rød = haster eller mangler; grøn = i orden; grå = afsluttet eller afventer.
 - **Tæthed efter rolle:** kontorets arbejdsflader er informationstætte; apps og kundeportal er luftige.
-- **Lyst og mørkt tema** – driftscenteret er mørkt som standard.
-- **Fælles designsystem med CRM** – farver og skrifter i skitserne er et **forslag**. De afstemmes med Tilkaldts visuelle identitet og CRM'ets udtryk, når CRM er gennemgået (se [04](04-sammenhaeng-med-crm.md)).
+- **Lyst tema overalt** – også på driftscenteret, så det ligner resten. Et mørkt tema til skærme i mørke lokaler kan tilføjes senere.
+- **Forbehold:** Stilen er aflæst fra ét skærmbillede, ikke fra CRM'ets kode. Logoet er en efterligning, og farverne på de nye menupunkter (Bemanding, Vikarer) er mit forslag. Når CRM-repositoriet er gennemgået, erstattes de aflæste værdier af CRM'ets egne designvariabler (se [04](04-sammenhaeng-med-crm.md)).
 
 ## 10. Bevidste fravalg
 

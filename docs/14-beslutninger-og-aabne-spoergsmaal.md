@@ -45,6 +45,9 @@
 | B-23 | **Lejer-id fra første dag**; flerkundedrift bygges ikke nu | Bygge produkt med det samme; ignorere det | Billigt nu, dyrt senere | Foreslået |
 | B-24 | **Kode på engelsk, brugerflade på dansk**, fælles ordliste | Dansk i kode | Læsbarhed, værktøjer, senere produkt | Foreslået |
 | B-25 | **Kun fiktive data** i udvikling og demo; anonymiserede i test | Kopi af produktion | Databeskyttelse | Besluttet (dit krav) |
+| B-26 | **CRM'ets visuelle stil gælder for Vikar27**: samme skrifter, farver, kort, menu og knapper | Eget udtryk for Vikar27 | Ét system, ét udtryk | Besluttet (dit krav) – de aflæste værdier erstattes af CRM'ets designvariabler |
+| B-27 | **Fælles topmenu, rollebaseret**: Bemanding og Vikarer ved siden af Partnere, Indbakke og Indsigt | Programskifter mellem to systemer | CRM-menuen har ikke plads til alle punkter for alle roller | Foreslået |
+| B-28 | **Roberta er assistenten i begge systemer** | Egen assistent i Vikar27 | Én assistent, ét sted at spørge | Foreslået |
 
 ## 3. Åbne spørgsmål
 
@@ -69,6 +72,10 @@
 14. Hvor struktureret er prislister og aftaler i CRM i dag?
 15. Hvad kræver kunderne dokumenteret om vikarerne (attester, kurser, autorisation)?
 16. Hvor meget skal Tilkaldt vide om borgerens behov for at bemande en indsats rigtigt?
+
+### Sprog og udtryk
+25. CRM'et kalder kunderne **partnere / samarbejdspartnere**. Skal Vikar27 bruge samme ord over for disponenter – og hvad skal appen til dem hedde?
+26. Findes logoet og designvariablerne som filer, jeg kan bruge i stedet for at aflæse dem fra et skærmbillede?
 
 ### Teknik og leverandører
 17. CRM'ets teknologi, loginløsning og datamodel (se [04, afsnit 11](04-sammenhaeng-med-crm.md)).

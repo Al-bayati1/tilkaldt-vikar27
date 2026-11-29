@@ -33,13 +33,13 @@ Diagrammerne er skrevet i Mermaid og vises direkte på GitHub.
 
 ## Konceptskitser
 
-Fire skitser med opdigtede data viser den samme akutte nattevagt set fra fire sider. De er tegninger af designkonceptet – ikke skærmbilleder af et kørende system. Kildefilerne ligger i [`design/mockups/`](design/mockups/).
+Fire skitser med opdigtede data viser den samme akutte nattevagt set fra fire sider. De følger CRM'ets stil og er tegninger af designkonceptet – ikke skærmbilleder af et kørende system. Kildefilerne ligger i [`design/mockups/`](design/mockups/).
 
 | Disponentens arbejdsflade | Live-driftscenter |
 |---|---|
 | [![Bemanding](docs/skaermbilleder/01-bemanding.png)](docs/skaermbilleder/01-bemanding.png) | [![Live-driftscenter](docs/skaermbilleder/02-live-driftscenter.png)](docs/skaermbilleder/02-live-driftscenter.png) |
 
-| Vikarens app | Kundens app |
+| Vikarens app | Partnerens app |
 |---|---|
 | [![Vikarapp](docs/skaermbilleder/03-vikarapp.png)](docs/skaermbilleder/03-vikarapp.png) | [![Kundeapp](docs/skaermbilleder/04-kundeapp.png)](docs/skaermbilleder/04-kundeapp.png) |
 
