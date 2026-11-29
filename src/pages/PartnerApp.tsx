@@ -6,7 +6,7 @@ import { toast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
-import { clock, hoursLabel, kr, span } from "@/lib/time";
+import { clock, hoursLabel, kr, span, whenLabel } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { ORDER_TEMPLATES, PARTNER_PLACE } from "@/prototype/data";
 import { actions, useProto } from "@/prototype/store";
@@ -34,7 +34,8 @@ function shortName(name?: string): string {
 }
 
 function statusLine(need: Need, asked: number): string {
-  return need.status === "filled" ? `Besat · ${shortName(need.filledBy)} kommer kl. ${clock(need.start)}` : `Vi har spurgt ${asked} medarbejdere`;
+  if (need.status === "filled") return `Besat · ${shortName(need.filledBy)} kommer kl. ${clock(need.start)}`;
+  return need.reopened ? "Vi finder en afløser" : `Vi har spurgt ${asked} medarbejdere`;
 }
 
 function Back({ onClick }: { onClick: () => void }) {
@@ -82,7 +83,7 @@ export default function PartnerApp() {
                 lead={<ShiftChip kind={order.kind} />}
                 title={
                   <span>
-                    {order.group} {span(order.start, order.end)}
+                    {whenLabel(order.start, state.now)} {span(order.start, order.end)}
                   </span>
                 }
                 sub={statusLine(order, asked(order.id))}
@@ -174,10 +175,10 @@ export default function PartnerApp() {
           <PhoneHeader
             kicker={
               <span>
-                {statusNeed.group} {span(statusNeed.start, statusNeed.end)} · {kindLabel(statusNeed.kind, true)}
+                {whenLabel(statusNeed.start, state.now)} {span(statusNeed.start, statusNeed.end)} · {kindLabel(statusNeed.kind, true)}
               </span>
             }
-            title={statusNeed.status === "filled" ? "Vagten er besat" : "Vi er i gang"}
+            title={statusNeed.status === "filled" ? "Vagten er besat" : statusNeed.reopened ? "Vi finder en afløser" : "Vi er i gang"}
           />
 
           {statusNeed.status === "filled" ? (
@@ -198,7 +199,7 @@ export default function PartnerApp() {
               </div>
             </Card>
           ) : (
-            <p className="flex-none rounded-[22px] bg-card/70 px-4 py-3 text-[13.5px] text-muted-foreground">I får besked her, så snart en medarbejder har sagt ja.</p>
+            <p className="flex-none rounded-[22px] bg-card/70 px-4 py-3 text-[13.5px] text-muted-foreground">{statusNeed.reopened ? "Medarbejderen er blevet forhindret. Vi er i gang med at finde en afløser, og I får besked her." : "I får besked her, så snart en medarbejder har sagt ja."}</p>
           )}
 
           <Card className="flex-none rounded-[22px]">
@@ -207,6 +208,7 @@ export default function PartnerApp() {
               {[
                 { at: statusNeed.orderedAt, text: "Bestilling modtaget", sub: undefined as string | undefined },
                 { at: statusNeed.orderedAt, text: `${asked(statusNeed.id)} medarbejdere er spurgt`, sub: "Alle kender huset" },
+                ...(statusNeed.reopened ? [{ at: "", text: "Medarbejderen blev forhindret", sub: "Vagten blev straks tilbudt til andre" }] : []),
                 ...(statusNeed.status === "filled" ? [{ at: statusNeed.filledAt ?? "", text: `${statusNeed.filledBy?.split(" ")[0]} har sagt ja`, sub: undefined }] : []),
               ].map((step, index) => (
                 <li key={index} className="grid grid-cols-[46px_20px_1fr] gap-2 border-t border-line px-4 py-2.5">

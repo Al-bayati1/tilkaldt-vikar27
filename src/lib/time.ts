@@ -18,9 +18,14 @@ export function hoursBetween(start: number, end: number): number {
   return (end - start) / 60;
 }
 
-/** »4 timer og 11 minutter« */
+/** »4 timer og 11 minutter« – eller »3 døgn og 12 timer«, når der er længe til. */
 export function untilLong(from: number, to: number): string {
   const total = Math.max(0, to - from);
+  if (total >= 2 * MINUTES_PER_DAY) {
+    const days = Math.floor(total / MINUTES_PER_DAY);
+    const rest = Math.floor((total % MINUTES_PER_DAY) / 60);
+    return rest === 0 ? `${days} døgn` : `${days} døgn og ${rest === 1 ? "1 time" : `${rest} timer`}`;
+  }
   const h = Math.floor(total / 60);
   const m = total % 60;
   const hours = h === 1 ? "1 time" : `${h} timer`;
@@ -44,4 +49,38 @@ export function kr(amount: number): string {
 
 export function hoursLabel(hours: number): string {
   return `${hours.toLocaleString("da-DK")} t`;
+}
+
+// Scenariets dag 0 er tirsdag 1. december.
+const WEEKDAYS = ["Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag", "Mandag"];
+
+export function dayOf(minutes: number): number {
+  return Math.floor(minutes / MINUTES_PER_DAY);
+}
+
+export function weekday(day: number, short = false): string {
+  const name = WEEKDAYS[((day % 7) + 7) % 7];
+  return short ? name.slice(0, 3) : name;
+}
+
+/** »01/12« for dag 0. Scenariet holder sig inden for december. */
+export function dateShort(day: number): string {
+  return `${String(day + 1).padStart(2, "0")}/12`;
+}
+
+/** »I nat«, »I dag«, »I morgen« eller ugedagens navn. */
+export function whenLabel(start: number, now: number): string {
+  const distance = dayOf(start) - dayOf(now);
+  if (distance === 0) return start % MINUTES_PER_DAY >= 23 * 60 ? "I nat" : "I dag";
+  if (distance === 1) return "I morgen";
+  return weekday(dayOf(start));
+}
+
+/** Læser »15:00–23:30« som minutter fra midnat. Slutter vagten næste dag, lægges et døgn til. */
+export function parseSpan(text: string): { start: number; end: number } {
+  const [from, to] = text.split("–").map((part) => {
+    const [hours, minutes] = part.split(":").map(Number);
+    return hours * 60 + minutes;
+  });
+  return { start: from, end: to > from ? to : to + MINUTES_PER_DAY };
 }

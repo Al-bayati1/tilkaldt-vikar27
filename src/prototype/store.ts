@@ -1,13 +1,14 @@
 // Prototypens fælles tilstand. Den ligger i browseren og deles mellem faner,
 // så man kan have disponentens skærm, vikarens app og driftscenteret åbne samtidig
 // og se den samme virkelighed. Der er ingen server og ingen rigtige data.
+// Selve reglerne står i logic.ts.
 
 import { useSyncExternalStore } from "react";
-import { clock } from "@/lib/time";
-import { ME, NEW_ORDER_CANDIDATES, NIGHT_NEED_ID, ORDER_TEMPLATES, initialState } from "./data";
-import type { Candidate, Need, ProtoState } from "./types";
+import { NIGHT_NEED_ID, initialState } from "./data";
+import * as logic from "./logic";
+import type { AkutSlot, ProtoState, VikarSettings } from "./types";
 
-const KEY = "vikar27-prototype-v1";
+const KEY = "vikar27-prototype-v2";
 
 function load(): ProtoState | null {
   try {
@@ -34,7 +35,11 @@ function commit(next: ProtoState) {
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (event) => {
     if (event.key !== KEY) return;
-    state = event.newValue ? (JSON.parse(event.newValue) as ProtoState) : initialState();
+    try {
+      state = event.newValue ? (JSON.parse(event.newValue) as ProtoState) : initialState();
+    } catch {
+      state = initialState();
+    }
     listeners.forEach((listener) => listener());
   });
 }
@@ -48,215 +53,62 @@ export function useProto(): ProtoState {
   return useSyncExternalStore(subscribe, () => state);
 }
 
-/** Flytter scenariets ur frem og returnerer det nye klokkeslæt som tekst. */
-function tick(draft: ProtoState, minutes = 1): string {
-  draft.now += minutes;
-  return clock(draft.now);
-}
-
-function update(recipe: (draft: ProtoState) => void) {
+function update<T>(recipe: (draft: ProtoState) => T): T {
   const draft = JSON.parse(JSON.stringify(state)) as ProtoState;
-  recipe(draft);
+  const result = recipe(draft);
   commit(draft);
+  return result;
 }
 
-function addEvent(draft: ProtoState, needId: string, at: string, text: string, sub?: string) {
-  (draft.events[needId] ??= []).push({ at, text, sub });
-}
-
-function fill(draft: ProtoState, needId: string, candidateId: string, at: string) {
-  const need = draft.needs.find((n) => n.id === needId);
-  const list = draft.candidates[needId] ?? [];
-  const winner = list.find((c) => c.id === candidateId);
-  if (!need || !winner || need.status === "filled") return;
-
-  need.status = "filled";
-  need.filledBy = winner.name;
-  need.filledAt = at;
-  need.risk = 0;
-  let withdrawn = 0;
-  for (const candidate of list) {
-    if (candidate.id === candidateId) {
-      candidate.state = "ja";
-      candidate.at = at;
-      candidate.channel = undefined;
-    } else if (candidate.state === "sendt" || candidate.state === "set") {
-      candidate.state = "trukket";
-      candidate.at = at;
-      candidate.channel = undefined;
-      withdrawn++;
-    }
-  }
-  addEvent(draft, needId, at, `${winner.name} sagde ja`, "Regler kontrolleret på ny: alt i orden");
-  if (withdrawn > 0) addEvent(draft, needId, at, `${withdrawn === 1 ? "1 tilbud" : `${withdrawn} tilbud`} trukket tilbage`);
-  addEvent(draft, needId, at, `${need.place.split(",")[0]} har fået besked`, "Briefing sendt til vikaren");
-
-  if (needId === NIGHT_NEED_ID) {
-    draft.draft = null;
-    const [first, last] = winner.name.split(" ");
-    draft.thread.push({ from: "tilkaldt", at, text: `Vagten er besat. ${first} ${last[0]}. kommer kl. ${clock(need.start)}.` });
-  }
+/** Lader forløbet gå videre af sig selv efter et øjeblik, så man kan se status skifte. */
+function later(milliseconds: number, recipe: (draft: ProtoState) => void) {
+  window.setTimeout(() => update(recipe), milliseconds);
 }
 
 export const actions = {
-  /** Vikaren tager vagten i sin app. */
-  acceptOffer() {
-    update((draft) => {
-      if (draft.vikar.offer !== "open") return;
-      const at = tick(draft, 2);
-      draft.vikar.offer = "accepted";
-      fill(draft, NIGHT_NEED_ID, ME.id, at);
-    });
-  },
-
-  /** Vikaren siger nej tak. Kort efter siger den næste i rækken ja, så forløbet kan fortsætte. */
+  // Vikaren
+  acceptOffer: () => update(logic.acceptOffer),
   declineOffer() {
-    update((draft) => {
-      if (draft.vikar.offer !== "open") return;
-      const at = tick(draft);
-      draft.vikar.offer = "declined";
-      const me = draft.candidates[NIGHT_NEED_ID]?.find((c) => c.id === ME.id);
-      if (me) {
-        me.state = "nej";
-        me.at = at;
-      }
-      addEvent(draft, NIGHT_NEED_ID, at, `${ME.name} sagde nej tak`, "Et nej påvirker ikke fremtidige tilbud");
-    });
-    window.setTimeout(() => {
-      update((draft) => {
-        const need = draft.needs.find((n) => n.id === NIGHT_NEED_ID);
-        if (!need || need.status === "filled") return;
-        fill(draft, NIGHT_NEED_ID, "jp", tick(draft));
-      });
-    }, 2500);
+    update(logic.declineOffer);
+    later(2500, (draft) => logic.otherAccepts(draft, NIGHT_NEED_ID, "jp"));
   },
-
-  /** Disponenten udvider til næste runde. */
-  expandRound(needId: string) {
-    update((draft) => {
-      const waiting = (draft.candidates[needId] ?? []).filter((c) => c.state === "venter");
-      if (waiting.length === 0) return;
-      const at = tick(draft);
-      waiting.forEach((candidate) => {
-        candidate.state = "sendt";
-        candidate.at = at;
-      });
-      addEvent(draft, needId, at, `Tilbud sendt til ${waiting.length} mere`, "Udvidet af disponenten");
+  takeShift: (needId: string) => update((draft) => logic.takeShift(draft, needId)),
+  showInterest: (needId: string) => update((draft) => logic.showInterest(draft, needId)),
+  withdrawInterest: (needId: string) => update((draft) => logic.withdrawInterest(draft, needId)),
+  reportSick(needId: string) {
+    update((draft) => logic.reportSick(draft, needId));
+    // En afløser siger ja kort efter, så partneren kan se, at vagten bliver besat igen.
+    later(3500, (draft) => {
+      const next = (draft.candidates[needId] ?? []).find((candidate) => candidate.state === "sendt" || candidate.state === "set");
+      if (next) logic.otherAccepts(draft, needId, next.id, 4);
     });
   },
+  toggleAkut: (day: number, slot: AkutSlot) => update((draft) => logic.toggleAkut(draft, day, slot)),
+  cycleAvailability: (day: number) => update((draft) => logic.cycleAvailability(draft, day)),
+  finishShift: () => update(logic.finishShift),
+  confirmHours: () => update(logic.confirmHours),
+  setHandover: (value: string) => update((draft) => logic.setHandover(draft, value)),
+  sendChat: (from: "vikar" | "tilkaldt", text: string) => update((draft) => logic.sendChat(draft, from, text)),
+  readChat: (reader: "vikar" | "tilkaldt") => update((draft) => logic.readChat(draft, reader)),
+  readNotification: (id: string) => update((draft) => logic.readNotification(draft, id)),
+  readAllNotifications: () => update(logic.readAllNotifications),
+  setSetting: (key: keyof VikarSettings, value: boolean) => update((draft) => logic.setSetting(draft, key, value)),
+  setLoggedIn: (value: boolean) => update((draft) => logic.setLoggedIn(draft, value)),
 
-  /** Disponenten tilbyder vagten direkte til én. */
-  offerDirect(needId: string, candidateId: string) {
-    update((draft) => {
-      const candidate = draft.candidates[needId]?.find((c) => c.id === candidateId);
-      if (!candidate || candidate.state !== "venter") return;
-      const at = tick(draft);
-      candidate.state = "sendt";
-      candidate.at = at;
-      addEvent(draft, needId, at, `Tilbudt direkte til ${candidate.name}`);
-    });
-  },
+  // Disponenten
+  expandRound: (needId: string) => update((draft) => logic.expandRound(draft, needId)),
+  offerDirect: (needId: string, candidateId: string) => update((draft) => logic.offerDirect(draft, needId, candidateId)),
+  assignInterested: (needId: string, candidateId: string) => update((draft) => logic.assignInterested(draft, needId, candidateId)),
+  sendDraft: (text: string) => update((draft) => logic.sendDraft(draft, text)),
 
-  /** Disponenten sender Robertas udkast til partneren. */
-  sendDraft(text: string) {
-    update((draft) => {
-      if (!draft.draft) return;
-      const at = tick(draft);
-      draft.thread.push({ from: "tilkaldt", at, text });
-      draft.draft = null;
-      addEvent(draft, NIGHT_NEED_ID, at, "Besked sendt til Egelunden", "Udkast fra Roberta, godkendt af disponenten");
-    });
-  },
-
-  /** Partneren bestiller en vagt mere i sin app. Returnerer id'et på det nye behov. */
+  // Partneren
   placeOrder(templateId: string, wish: string): string {
-    const template = ORDER_TEMPLATES.find((t) => t.id === templateId) ?? ORDER_TEMPLATES[0];
     const id = `p${Date.now().toString(36)}`;
-    update((draft) => {
-      const at = tick(draft);
-      const need: Need = {
-        id,
-        place: "Egelunden, Nord",
-        fullPlace: "Egelunden, afdeling Nord",
-        area: "Nord",
-        group: template.group,
-        start: template.start,
-        end: template.end,
-        kind: template.kind,
-        profession: template.profession,
-        professionLong: template.professionLong,
-        risk: 18,
-        orderedAt: at,
-        orderedVia: "i appen",
-        price: template.price,
-        pay: template.pay,
-        eligible: "7 af 11",
-        requires: ["Introduceret til stedet", "Straffeattest set"],
-        status: "open",
-        fromPartnerApp: true,
-      };
-      draft.needs.push(need);
-      draft.totalShiftsToday += 1;
-      const candidates: Candidate[] = NEW_ORDER_CANDIDATES.map(([name, initials, note], index) => ({
-        id: `${id}-${index}`,
-        name,
-        initials,
-        role: template.profession,
-        note,
-        round: 1,
-        state: "sendt",
-        at,
-      }));
-      draft.candidates[id] = candidates;
-      draft.events[id] = [
-        { at, text: "Bestilt i appen", sub: wish ? `Ønske: »${wish}«` : "Afdelingsleder, Egelunden Nord" },
-        { at, text: "Tilbud sendt til 3", sub: "Startet automatisk efter aftalen" },
-      ];
-    });
-    // Den første i rækken siger ja efter få sekunder, så partneren kan se status skifte.
-    window.setTimeout(() => {
-      update((draft) => {
-        const need = draft.needs.find((n) => n.id === id);
-        if (!need || need.status === "filled") return;
-        fill(draft, id, `${id}-0`, tick(draft, 3));
-      });
-    }, 4000);
+    update((draft) => logic.placeOrder(draft, id, templateId, wish));
+    later(4000, (draft) => logic.otherAccepts(draft, id, `${id}-0`, 3));
     return id;
   },
+  approveHours: (mode: "alle" | "uden-afvigelse") => update((draft) => logic.approveHours(draft, mode)),
 
-  /** Hjælpeknap i prototypen: spoler frem til vagten er slut. */
-  finishShift() {
-    update((draft) => {
-      draft.vikar.shiftDone = true;
-    });
-  },
-
-  /** Vikaren bekræfter sine timer. */
-  confirmHours() {
-    update((draft) => {
-      if (draft.vikar.hoursConfirmed) return;
-      draft.vikar.hoursConfirmed = true;
-      addEvent(draft, NIGHT_NEED_ID, "07:02", `${ME.name} har bekræftet 8 timer`, "Sendt til godkendelse hos Egelunden");
-      draft.timesheets.push({ id: "t-night", day: "Tir. 1. dec.", time: "23:00–07:00", worker: ME.short, hours: 8, status: "afventer" });
-    });
-  },
-
-  setHandover(value: string) {
-    update((draft) => {
-      draft.vikar.handover = value;
-    });
-  },
-
-  /** Partneren godkender timer – alle, eller kun dem uden afvigelse. */
-  approveHours(mode: "alle" | "uden-afvigelse") {
-    update((draft) => {
-      for (const row of draft.timesheets) {
-        if (mode === "alle" || !row.deviation) row.status = "godkendt";
-      }
-    });
-  },
-
-  reset() {
-    commit(initialState());
-  },
+  reset: () => commit(initialState()),
 };

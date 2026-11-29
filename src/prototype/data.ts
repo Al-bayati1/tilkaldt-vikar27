@@ -10,20 +10,42 @@ export const TODAY_LABEL = "Tirsdag 1. december";
 export const TOMORROW_LABEL = "Onsdag 2. december";
 
 /** Vikaren, hvis telefon prototypen viser. */
-export const ME = { id: "ak", name: "Anna Kjær", short: "Anna K.", first: "Anna", initials: "AK" };
+export const ME = {
+  id: "ak",
+  name: "Anna Kjær",
+  short: "Anna K.",
+  first: "Anna",
+  initials: "AK",
+  profession: "SSA",
+  professionLong: "Social- og sundhedsassistent",
+  /** Steder, hvor vikaren er introduceret og derfor kan tage vagter med ét tryk. */
+  introduced: ["Egelunden, afdeling Nord", "Egelunden, afdeling Syd"],
+};
+
+/** Opdigtede telefonnumre. */
+export const CONTACT = { urgent: "12 34 56 78", office: "87 65 43 21", officeHours: "Hverdage 8–16" };
+
+export const WHATS_NEW = [
+  { title: "Tag vagter med ét tryk", body: "På steder, du er introduceret til, kan du tage en ledig vagt uden at vente på svar." },
+  { title: "Se din løn, før du siger ja", body: "Hvert tilbud viser den forventede løn og hvordan den er regnet ud." },
+  { title: "Meld dig syg i appen", body: "Vagten frigives med det samme, og vi går i gang med at finde en afløser." },
+];
 
 /** Partnerens afdeling i prototypen. */
 export const PARTNER_PLACE = "Egelunden, afdeling Nord";
 
 export const NIGHT_NEED_ID = "n1";
+export const THURSDAY_SHIFT_ID = "s-tor";
+const DAY = 1440;
 
 const needs: Need[] = [
   {
     id: NIGHT_NEED_ID,
+    strategy: "kaskade",
+    akutOthers: 2,
     place: "Egelunden, Nord",
     fullPlace: "Egelunden, afdeling Nord",
     area: "Nord",
-    group: "I nat",
     start: h(23),
     end: h(31),
     kind: "nat",
@@ -42,10 +64,11 @@ const needs: Need[] = [
   },
   {
     id: "n2",
+    strategy: "kaskade",
+    akutOthers: 1,
     place: "Pilehuset",
     fullPlace: "Pilehuset",
     area: "Syd",
-    group: "I nat",
     start: h(23),
     end: h(31),
     kind: "sovende",
@@ -62,10 +85,11 @@ const needs: Need[] = [
   },
   {
     id: "n3",
+    strategy: "kaskade",
+    akutOthers: 1,
     place: "Kastaniehuset",
     fullPlace: "Kastaniehuset",
     area: "Vest",
-    group: "I morgen",
     start: h(31),
     end: h(39),
     kind: "dag",
@@ -83,10 +107,11 @@ const needs: Need[] = [
   },
   {
     id: "n4",
+    strategy: "kaskade",
+    akutOthers: 2,
     place: "Birkehuset",
     fullPlace: "Birkehuset",
     area: "Øst",
-    group: "I morgen",
     start: h(31),
     end: h(39),
     kind: "dag",
@@ -103,10 +128,11 @@ const needs: Need[] = [
   },
   {
     id: "n5",
+    strategy: "kaskade",
+    akutOthers: 3,
     place: "Egelunden, Syd",
     fullPlace: "Egelunden, afdeling Syd",
     area: "Syd",
-    group: "I morgen",
     start: h(39),
     end: h(47),
     kind: "aften",
@@ -121,6 +147,93 @@ const needs: Need[] = [
     requires: ["Introduceret til stedet"],
     status: "open",
   },
+  {
+    id: THURSDAY_SHIFT_ID,
+    strategy: "kaskade",
+    akutOthers: 1,
+    place: "Egelunden, Nord",
+    fullPlace: "Egelunden, afdeling Nord",
+    area: "Nord",
+    start: 2 * DAY + h(15),
+    end: 2 * DAY + h(23),
+    kind: "aften",
+    profession: "SSA",
+    professionLong: "Social- og sundhedsassistent",
+    risk: 0,
+    orderedAt: "fredag",
+    orderedVia: "i appen",
+    price: 2700,
+    pay: 1640,
+    eligible: "8 af 12",
+    requires: ["Autorisation som SSA", "Medicinhåndtering", "Introduceret til stedet"],
+    status: "filled",
+    filledBy: ME.name,
+    filledAt: "fredag",
+    prefilled: true,
+  },
+  {
+    id: "n6",
+    strategy: "pulje",
+    akutOthers: 0,
+    place: "Egelunden, Nord",
+    fullPlace: "Egelunden, afdeling Nord",
+    area: "Nord",
+    start: 3 * DAY + h(23),
+    end: 3 * DAY + h(31),
+    kind: "nat",
+    profession: "SSA",
+    professionLong: "Social- og sundhedsassistent",
+    risk: 8,
+    orderedAt: "i går",
+    orderedVia: "i appen",
+    price: 2880,
+    pay: 1976,
+    eligible: "9 af 12",
+    requires: ["Autorisation som SSA", "Medicinhåndtering", "Introduceret til stedet"],
+    status: "open",
+  },
+  {
+    id: "n7",
+    strategy: "pulje",
+    akutOthers: 0,
+    place: "Kastaniehuset",
+    fullPlace: "Kastaniehuset",
+    area: "Vest",
+    start: 4 * DAY + h(7),
+    end: 4 * DAY + h(15),
+    kind: "dag",
+    profession: "SSA",
+    professionLong: "Social- og sundhedsassistent",
+    risk: 10,
+    orderedAt: "i går",
+    orderedVia: "på mail",
+    price: 2640,
+    pay: 1640,
+    eligible: "7 af 12",
+    requires: ["Autorisation som SSA", "Medicinhåndtering"],
+    status: "open",
+  },
+  {
+    id: "n8",
+    strategy: "pulje",
+    akutOthers: 0,
+    place: "Egelunden, Syd",
+    fullPlace: "Egelunden, afdeling Syd",
+    area: "Syd",
+    start: 5 * DAY + h(15),
+    end: 5 * DAY + h(23),
+    kind: "aften",
+    profession: "SSA",
+    professionLong: "Social- og sundhedsassistent",
+    risk: 6,
+    orderedAt: "i går",
+    orderedVia: "i appen",
+    price: 2700,
+    pay: 1640,
+    eligible: "10 af 12",
+    requires: ["Autorisation som SSA", "Introduceret til stedet"],
+    status: "open",
+  },
 ];
 
 const nightCandidates: Candidate[] = [
@@ -129,7 +242,7 @@ const nightCandidates: Candidate[] = [
     name: ME.name,
     initials: ME.initials,
     role: "SSA",
-    note: "Kender stedet fra 14 vagter · Ledig i nat og ønsker nattevagter",
+    note: "Kender stedet fra 14 vagter · Ønsker nattevagter",
     round: 1,
     state: "set",
     at: "18:44",
@@ -239,10 +352,39 @@ export function initialState(): ProtoState {
         { at: "09:40", text: "Bestilt i appen" },
         { at: "18:30", text: "Tilbud sendt til 3" },
       ],
+      [THURSDAY_SHIFT_ID]: [
+        { at: "fre.", text: "Bestilt i appen" },
+        { at: "fre.", text: "Anna Kjær tog vagten", sub: "Straksbook: kender stedet" },
+      ],
+      n6: [{ at: "i går", text: "Bestilt i appen", sub: "Lagt i åben pulje for 12 kvalificerede vikarer" }],
+      n7: [{ at: "i går", text: "Bestilt på mail", sub: "Lagt i åben pulje for 12 kvalificerede vikarer" }],
+      n8: [{ at: "i går", text: "Bestilt i appen", sub: "Lagt i åben pulje for 12 kvalificerede vikarer" }],
     },
     thread: [{ from: "partner", at: "18:43", text: "Gerne en, der kender huset." }],
     draft: "Vi har spurgt tre medarbejdere, som alle kender Egelunden. I får besked, så snart en af dem har sagt ja.",
-    vikar: { offer: "open", shiftDone: false, hoursConfirmed: false, handover: null },
+    vikar: {
+      loggedIn: true,
+      offer: "open",
+      interests: [],
+      sick: [],
+      akut: { "0-nat": true },
+      availability: { 0: "ledig", 1: "ledig", 2: "ledig", 3: "ledig", 5: "optaget" },
+      notifications: [
+        { id: "v1", at: "18:42", title: "Nyt vagttilbud", body: "I nat 23:00–07:00 på Egelunden, afdeling Nord. Svar inden 18:52.", read: false, target: "tilbud" },
+        { id: "v2", at: "I går", title: "Dine timer er godkendt", body: "Egelunden har godkendt 2 vagter fra uge 47.", read: true, target: "timer" },
+        { id: "v3", at: "Fredag", title: "Dokument udløber snart", body: "Dit førstehjælpsbevis udløber 17. december.", read: false, target: "indstillinger" },
+        { id: "v4", at: "Fredag", title: "Ny vagt i din kalender", body: "Torsdag 15:00–23:00 på Egelunden, afdeling Nord.", read: true, target: "mine" },
+      ],
+      chat: [
+        { from: "tilkaldt", at: "Man. 09:12", text: "Hej Anna. Husk at uploade dit nye førstehjælpsbevis inden 17. december.", read: true },
+        { from: "tilkaldt", at: "I dag 14:05", text: "Egelunden har givet dig en flot tilbagemelding for weekendens vagter. Tak for indsatsen.", read: false },
+        { from: "tilkaldt", at: "I dag 16:30", text: "Vi mangler folk til juledagene. Skriv dig gerne på akutlisten, når datoerne åbner.", read: false },
+      ],
+      settings: { push: true, sms: true, quiet: true, calendar: false },
+      shiftDone: false,
+      hoursConfirmed: false,
+      handover: null,
+    },
     timesheets: [
       { id: "t1", day: "Man. 23. nov.", time: "15:00–23:00", worker: "Anna K.", hours: 8, status: "afventer" },
       { id: "t2", day: "Tir. 24. nov.", time: "23:00–07:00", worker: "Anna K.", hours: 8, status: "afventer" },
@@ -277,7 +419,6 @@ export const ORDER_TEMPLATES = [
     professionLong: "Pædagog",
     price: 2760,
     pay: 1640,
-    group: "I morgen" as const,
   },
   {
     id: "aften",
@@ -291,7 +432,6 @@ export const ORDER_TEMPLATES = [
     professionLong: "Pædagogisk assistent",
     price: 2640,
     pay: 1640,
-    group: "I morgen" as const,
   },
 ];
 
@@ -299,4 +439,10 @@ export const NEW_ORDER_CANDIDATES: [string, string, string][] = [
   ["Nanna Juul", "NJ", "Kender huset fra 12 vagter"],
   ["Viktor Lind", "VL", "Kender huset fra 7 vagter"],
   ["Mikkel Bro", "MB", "Introduceret i oktober, 4 vagter her"],
+];
+
+/** Opdigtede vikarer, der får tilbuddet, når en vagt frigives, og der ikke er andre kandidater. */
+export const REPLACEMENTS: [string, string, string][] = [
+  ["Jonas Pedersen", "JP", "Afløser i husets faste team"],
+  ["Sara Lund", "SL", "Introduceret i september, 3 vagter her"],
 ];

@@ -14,7 +14,8 @@ function partOfDay(minute: number): keyof typeof COLORS {
 /** Baggrunden for et døgn fra `from`: gul for dag, fersken for aften og lilla for nat. */
 export function dayGradient(from: number): string {
   const cuts = [from];
-  for (let day = -1; day <= 2; day++) {
+  const firstDay = Math.floor(from / MINUTES_PER_DAY);
+  for (let day = firstDay - 1; day <= firstDay + 2; day++) {
     for (const boundary of BOUNDARIES) {
       const t = day * MINUTES_PER_DAY + boundary;
       if (t > from && t < from + MINUTES_PER_DAY) cuts.push(t);

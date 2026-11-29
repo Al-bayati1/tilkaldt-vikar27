@@ -29,7 +29,7 @@ function useFit() {
 export default function Driftscenter() {
   const state = useProto();
   const scale = useFit();
-  const open = state.needs.filter((n) => n.status === "open").sort((a, b) => a.start - b.start || b.risk - a.risk);
+  const open = state.needs.filter((n) => n.status === "open" && n.start < state.now + 1440).sort((a, b) => a.start - b.start || b.risk - a.risk);
   const filledPercent = Math.round(((state.totalShiftsToday - open.length) / state.totalShiftsToday) * 100);
   const night = state.needs.find((n) => n.id === NIGHT_NEED_ID);
 
@@ -40,7 +40,7 @@ export default function Driftscenter() {
   });
 
   const notes = [
-    night?.status === "filled" ? `Nattevagten i område ${night.area} blev besat ${untilShort(18 * 60 + 42, toMinutes(night.filledAt))} efter bestillingen.` : "Weekenden i uge 50 har 9 åbne nattevagter.",
+    night?.status === "filled" && !night.reopened ? `Nattevagten i område ${night.area} blev besat ${untilShort(18 * 60 + 42, toMinutes(night.filledAt))} efter bestillingen.` : night?.reopened && night.status === "open" ? `Nattevagten i område ${night.area} er frigivet igen. Erstatning er startet.` : "Weekenden i uge 50 har 9 åbne nattevagter.",
     "3 børneattester udløber inden for 14 dage.",
     "Akutte bestillinger ligger 30 % over en normal tirsdag.",
   ];

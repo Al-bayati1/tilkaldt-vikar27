@@ -49,6 +49,8 @@
 | B-27 | **Fælles topmenu, rollebaseret**: Bemanding og Vikarer ved siden af Partnere, Indbakke og Indsigt | Programskifter mellem to systemer | CRM-menuen har ikke plads til alle punkter for alle roller | Foreslået |
 | B-28 | **Roberta er assistenten i begge systemer** | Egen assistent i Vikar27 | Én assistent, ét sted at spørge | Foreslået |
 | B-29 | **Klikbar prototype i Lovables format** (Vite, React, TypeScript, Tailwind, shadcn-konventioner) med opdigtede data og uden server | Statiske skitser; prototype i et designværktøj | Kan afprøves med brugere nu og bruges videre i et Lovable-projekt | Besluttet (dit valg) |
+| B-30 | **Vikarappen har mindst de samme funktioner som den nuværende app** – og funktionerne hænger sammen med disponentens og partnerens sider | Ny app med færre funktioner i første version | Vikarerne må ikke miste noget ved skiftet | Besluttet (dit krav) |
+| B-31 | **Sygemelding kan ske i appen**; ved under to timer til vagtstart ringer vikaren også | Kun telefonisk sygemelding som i dag | Vagten frigives straks, og erstatningen starter med det samme | Foreslået – bør bekræftes |
 
 ## 3. Åbne spørgsmål
 

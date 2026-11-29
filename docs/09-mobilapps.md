@@ -41,7 +41,51 @@ Du har beskrevet tre apps. Min anbefaling er **tre oplevelser i én app** – i 
 
 ## 4. Funktioner pr. rolle
 
-### Vikar
+### Vikar – samme funktioner som i den nuværende app
+
+Vikarerne skal have de samme funktioner som i dag. Tabellen bygger på skærmbilleder af den nuværende vikarapp (oversigt, akutliste og menu) og viser, hvor hver funktion findes i Vikar27, og hvad den hænger sammen med. Alle rækker er bygget i prototypen.
+
+| I den nuværende app | I Vikar27 | Hænger sammen med |
+|---|---|---|
+| Oversigt | Oversigt med de samme kort i samme rækkefølge | Alt nedenfor |
+| Mine vagter (op til 5 kommende, se alle) | Mine vagter – med briefing og sygemelding | Disponentens vagtstatus og partnerens bestilling |
+| Min interesse | Min interesse – kan fortrydes | Disponenten ser interessen med det samme og kan tildele vagten |
+| Ledige vagter | Ledige vagter – kun vagter, vikaren er uddannet til, med løn og regelkontrol | De samme vagter, som står i disponentens kø |
+| Akutliste (7 dage, dag/aften/nat) | Akutliste med samme opdeling | Disponenten ser, hvem der står på listen til vagtens tidsrum |
+| Tilgængelighed | Tilgængelighed – 7 dage på oversigten og 4 uger samlet | Akutlisten og disponentens kandidatliste |
+| Mine timer | Mine timer – bekræft timer, se løn og godkendelsesstatus | Partnerens godkendelse |
+| Beskeder | Beskeder – samtale med kontoret | Disponentens skærm, med ulæst-tælling begge veje |
+| Notifikationer | Notifikationer – hver fører hen til det, den handler om | Tilbud, tildeling, godkendte timer og beskeder |
+| Kontakt | Kontakt – akutvagt og kontor | Beskeder |
+| Indstillinger | Indstillinger – notifikationer, kalender og dokumenter | – |
+| Nyt i appen | Nyt i appen | – |
+| Log ud | Log ud – i menuen og under Indstillinger | – |
+
+**Regler, der binder funktionerne sammen.** De er skrevet som rene funktioner med automatiske test (`src/prototype/logic.ts`):
+
+1. **Ledige vagter og disponentens kø er de samme vagter.** Vikaren ser dem, hun er uddannet til.
+2. **11 timers hvile og overlap** kontrolleres mod vikarens egne vagter – i appen, og igen når disponenten tildeler.
+3. **Kendte steder tages med ét tryk; ukendte kræver interesse.** Så kan disponenten aftale en introduktion.
+4. **Interesse ses hos disponenten med det samme.** Tildeling giver vikaren en notifikation og flytter vagten til Mine vagter.
+5. **En vagt erstatter pladsen på akutlisten** i samme tidsrum, og man kan ikke skrive sig på akutlisten, hvor man har en vagt.
+6. **Akutliste og tilgængelighed følges ad:** En plads på akutlisten gør dagen ledig, og en dag, der meldes optaget, rydder akutlisten den dag.
+7. **Sygemelding frigiver vagten straks,** starter erstatningen og giver partneren besked – uden at oplyse årsagen.
+8. **Bekræftede timer går til partneren.** Godkendelsen ses i Mine timer og giver en notifikation.
+9. **Et nej til et tilbud har ingen konsekvenser,** og en vagt, en kollega tager, giver besked til dem, der var tilbudt eller havde vist interesse.
+
+**Bevidste forskelle fra i dag:**
+
+| I dag | I Vikar27 | Begrundelse |
+|---|---|---|
+| Sygemelding sker ved at ringe | Sygemelding i appen; ved under to timer til vagtstart ringer man også | Vagten frigives med det samme, døgnet rundt |
+| Alle vagter kræver interesse og valg | Kendte steder kan tages med ét tryk | Hurtigere besættelse, hvor kendskabet er på plads |
+| Lønnen ses bagefter | Forventet løn vises, før man svarer | Færre spørgsmål og højere svarprocent |
+| Reglerne kontrolleres af disponenten | Appen viser selv, hvorfor en vagt ikke kan tages | Ingen forgæves interesse |
+| Notifikationer hober sig op | Hver notifikation fører et sted hen og kan markeres læst samlet | Det vigtige drukner ikke |
+
+**Det, jeg ikke har set endnu:** undersiderne Vagter, Mine timer, Beskeder, Notifikationer og Indstillinger i den nuværende app. De er bygget efter bedste skøn og bør sammenholdes med skærmbilleder (se [12](12-cas-informationsbehov.md)).
+
+Tabellen herunder viser, hvad der hører til første version, og hvad der kommer senere.
 
 | Funktion | Første version | Senere |
 |---|---|---|

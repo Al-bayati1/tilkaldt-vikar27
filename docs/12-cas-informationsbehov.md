@@ -16,6 +16,17 @@
 
 Selve dataflytningen sker senere, direkte fra CAS til et sikret miljø under Tilkaldts kontrol – ikke gennem mig eller repositoriet (se [13](13-migrering-fra-cas.md)).
 
+## 0a. Modtaget indtil nu
+
+| Dato | Materiale | Brugt til |
+|---|---|---|
+| 29. november 2026 | Tre skærmbilleder af den nuværende vikarapp: oversigten (Nyt i appen, Kontaktinformationer, Mine vagter, Min interesse, Ledige vagter, Akutliste, Tilgængelighed), menuen (Oversigt, Vagter, Mine timer, Beskeder, Notifikationer, Kontakt, Indstillinger, Log ud) og fanerne i bunden | Funktionslisten for vikarappen i [09](09-mobilapps.md) og vikarens app i prototypen |
+| 29. november 2026 | Ét skærmbillede af CRM'ets side »I dag« | Det visuelle udtryk i prototypen, se [08](08-ux-og-designkoncept.md) |
+
+Skærmbillederne er **ikke** lagt i repositoriet, fordi de indeholder et rigtigt navn og telefonnummer.
+
+**Mangler stadig fra vikarappen:** undersiderne Vagter (ledige, mine, interesse), en vagts detaljer, Mine timer, Beskeder, Notifikationer, Indstillinger og Nyt i appen – samt hvad der sker, når man trykker »interesseret« og melder sig på akutlisten.
+
 ## 1. Bekræft først, hvilket system der er tale om
 
 Min research peger på **CAS Bookingsystem / CAS Vikar Booking** fra CAS Vikarbooking ApS (`vikarbooking.cas.dk`).

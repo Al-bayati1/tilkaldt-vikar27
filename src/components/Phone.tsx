@@ -14,7 +14,7 @@ export function PhoneStage({ title, lead, children }: { title: string; lead: str
   );
 }
 
-export function Phone({ time, tabs, children }: { time: string; tabs?: ReactNode; children: ReactNode }) {
+export function Phone({ time, tabs, overlay, children }: { time: string; tabs?: ReactNode; overlay?: ReactNode; children: ReactNode }) {
   return (
     <div className="relative flex h-[812px] w-[390px] max-w-full flex-col overflow-hidden rounded-[46px] border-[9px] border-foreground bg-page-phone text-[15px] max-[480px]:h-[100dvh] max-[480px]:w-full max-[480px]:rounded-none max-[480px]:border-0">
       <div className="flex justify-between px-7 pb-1 pt-[13px] text-sm font-semibold">
@@ -23,6 +23,7 @@ export function Phone({ time, tabs, children }: { time: string; tabs?: ReactNode
       </div>
       <div className={cn("flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-3", tabs ? "pb-[92px]" : "pb-5")}>{children}</div>
       {tabs}
+      {overlay}
     </div>
   );
 }
@@ -36,7 +37,7 @@ export function PhoneHeader({ kicker, title, kickerClassName }: { kicker: ReactN
   );
 }
 
-export type Tab = { id: string; label: string; icon: ReactNode };
+export type Tab = { id: string; label: string; icon: ReactNode; badge?: number };
 
 export function TabBar({ tabs, current, onSelect }: { tabs: Tab[]; current: string; onSelect: (id: string) => void }) {
   return (
@@ -52,11 +53,14 @@ export function TabBar({ tabs, current, onSelect }: { tabs: Tab[]; current: stri
           onClick={() => onSelect(tab.id)}
           aria-current={tab.id === current ? "page" : undefined}
           className={cn(
-            "grid justify-items-center gap-0.5 rounded-full py-1.5 text-[11.5px] font-medium text-muted-foreground [&>svg]:size-[18px] [&>svg]:stroke-[1.8]",
+            "grid justify-items-center gap-0.5 rounded-full py-1.5 text-[11px] font-medium text-muted-foreground",
             tab.id === current && "bg-secondary font-semibold text-foreground",
           )}
         >
-          {tab.icon}
+          <span className="relative [&>svg]:size-[18px] [&>svg]:stroke-[1.8]">
+            {tab.icon}
+            {tab.badge ? <Badge className="absolute -right-3 -top-1.5">{tab.badge}</Badge> : null}
+          </span>
           {tab.label}
         </button>
       ))}
@@ -83,5 +87,19 @@ export function Row({ lead, title, sub, side, onClick, className }: { lead?: Rea
     </button>
   ) : (
     <div className={classes}>{content}</div>
+  );
+}
+
+/** Tæller for ulæste beskeder og notifikationer. */
+export function Badge({ className, children }: { className?: string; children: ReactNode }) {
+  return <span className={cn("grid h-[18px] min-w-[18px] place-items-center rounded-full bg-destructive px-1 text-[11px] font-bold leading-none text-white", className)}>{children}</span>;
+}
+
+/** Tænd/sluk-kontakt. */
+export function Toggle({ id, checked, onChange, label }: { id: string; checked: boolean; onChange: (value: boolean) => void; label: string }) {
+  return (
+    <button id={id} type="button" role="switch" aria-checked={checked} aria-label={label} onClick={() => onChange(!checked)} className={cn("relative h-7 w-12 flex-none rounded-full transition-colors", checked ? "bg-primary" : "bg-border")}>
+      <span className={cn("absolute top-0.5 size-6 rounded-full bg-white shadow-soft transition-all", checked ? "left-[22px]" : "left-0.5")} />
+    </button>
   );
 }

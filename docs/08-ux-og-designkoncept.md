@@ -117,9 +117,13 @@ AI-indhold er altid **tydeligt markeret**, kan altid redigeres, og kan altid bed
 
 Uddybes i [09 · Mobilapps](09-mobilapps.md). Bærende idéer:
 
-**Vikaren:** Forsiden er *tilbud til dig* og *næste vagt*. Et tilbud viser sted, tid, forventet løn, transporttid og kendskab – og kan besvares med ét tryk. Efter vagten bekræftes timerne med ét tryk, og lønnen er forklaret linje for linje.
+**Vikaren:** Appen har de samme funktioner som den nuværende vikarapp – oversigt, mine vagter, min interesse, ledige vagter, akutliste, tilgængelighed, mine timer, beskeder, notifikationer, kontakt og indstillinger – i CRM'ets stil. Et tilbud viser sted, tid, forventet løn, transporttid og kendskab og kan besvares med ét tryk. Efter vagten bekræftes timerne med ét tryk, og lønnen er forklaret linje for linje. Funktionerne og deres sammenhænge er gennemgået i [09](09-mobilapps.md).
 
-![Vikarens app: forside, tilbud, bekræftet vagt og bekræftelse af timer](skaermbilleder/03-vikarapp.png)
+![Vikarens app: oversigt, akutliste og tilgængelighed, menu, ledige vagter, en vagt med vist interesse og mine timer](skaermbilleder/03-vikarapp.png)
+
+Det, vikaren gør i appen, ses straks hos disponenten. Her har vikaren vist interesse for en vagt på et sted, hun ikke er introduceret til:
+
+![Disponenten ser vikarens interesse og kan tildele vagten](skaermbilleder/05-interesse-hos-disponent.png)
 
 **Partneren (kunden):** Bestilling på under 20 sekunder med »som sidst«. Prisen vises før bestilling. Status følges uden at ringe, og ugens timer godkendes samlet – kun afvigelser kræver et blik.
 
@@ -188,11 +192,11 @@ En `/tv`-rute i webapplikationen, vist i en browser i kiosktilstand på en lille
 De tre vigtigste forløb findes nu som en klikbar prototype med opdigtede data:
 
 1. **Disponent:** akut bestilling → forslag med begrundelse → udvid runde eller tilbyd direkte → besat.
-2. **Vikar:** tilbud → tag vagten eller sig nej tak → briefing → bekræft timer med forklaret løn.
+2. **Vikar:** tilbud → tag vagten eller sig nej tak → briefing → bekræft timer med forklaret løn. Dertil ledige vagter, interesse, akutliste, tilgængelighed, sygemelding, beskeder og notifikationer.
 3. **Partner:** bestil med pris på forhånd → følg status → godkend ugens timer.
 
 Hertil kommer driftscenteret, som følger med i realtid.
 
-**Det, prototypen ikke er:** Den har ingen database, ingen server, intet login og ingen integrationer. Reglerne for egnethed og rangering er ikke bygget – kandidaterne og deres begrundelser er opdigtede. Den eneste rigtige forretningslogik er den lille lønberegning, som er skrevet og testet efter principperne i [03](03-teknisk-arkitektur.md).
+**Det, prototypen ikke er:** Den har ingen database, ingen server, intet login og ingen integrationer. Rangeringen er ikke bygget – kandidaterne og deres begrundelser er opdigtede. Den rigtige logik er lønberegningen og de regler, der binder vikarens app sammen med disponenten og partneren (hviletid, overlap, akutliste, tilgængelighed, interesse, sygemelding). De er skrevet som rene funktioner med automatiske test efter principperne i [03](03-teknisk-arkitektur.md).
 
 **Næste skridt** er at afprøve den med rigtige brugere: fem disponenter, fem vikarer og tre partnere er nok til at finde de største fejl – og billigere end at opdage dem efter udviklingen.

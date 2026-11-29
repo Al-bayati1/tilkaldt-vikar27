@@ -1,9 +1,10 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export function Card({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return <section className={cn("overflow-hidden rounded-3xl bg-card text-card-foreground shadow-card", className)} {...props} />;
-}
+export const Card = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(({ className, ...props }, ref) => (
+  <section ref={ref} className={cn("overflow-hidden rounded-3xl bg-card text-card-foreground shadow-card", className)} {...props} />
+));
+Card.displayName = "Card";
 
 export function CardHeader({ title, hint, className }: { title: ReactNode; hint?: ReactNode; className?: string }) {
   return (

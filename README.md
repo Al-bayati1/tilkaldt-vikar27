@@ -35,6 +35,8 @@ Diagrammerne er skrevet i Mermaid og vises direkte på GitHub.
 
 Prototypen viser den samme akutte nattevagt fra fire sider: disponentens arbejdsflade, vikarens app, partnerens app og live-driftscenteret. De fire sider deler tilstand, så et tryk på »Tag vagten« i vikarens app straks kan ses hos disponenten, partneren og på driftscenteret. Alt ligger i browseren; der er ingen server, og alle navne, steder, satser og beløb er opdigtede.
 
+Vikarens app har de samme funktioner som den nuværende vikarapp: oversigt, mine vagter, min interesse, ledige vagter, akutliste, tilgængelighed, mine timer, beskeder, notifikationer, kontakt, indstillinger og log ud. Funktionerne hænger sammen med de andre sider – interesse, akutliste, tilgængelighed, sygemelding, timer og beskeder kan ses og bruges hos disponenten og partneren.
+
 | Disponentens arbejdsflade | Live-driftscenter |
 |---|---|
 | [![Bemanding](docs/skaermbilleder/01-bemanding.png)](docs/skaermbilleder/01-bemanding.png) | [![Live-driftscenter](docs/skaermbilleder/02-live-driftscenter.png)](docs/skaermbilleder/02-live-driftscenter.png) |
@@ -60,7 +62,7 @@ npm run dev
 | `npm run dev` | Starter prototypen på port 8080 |
 | `npm run build` | Bygger til `dist/` |
 | `npm run typecheck` | Kontrollerer typerne |
-| `npm test` | Kører testene af beregningskernen |
+| `npm test` | Kører testene af beregningskernen og af reglerne bag sammenhængene |
 
 ### Opbygning
 
@@ -70,7 +72,8 @@ Projektet følger opbygningen i et Lovable-projekt: Vite, React, TypeScript, Tai
 |---|---|
 | `src/pages/` | De fire sider: `Bemanding`, `VikarApp`, `PartnerApp`, `Driftscenter` |
 | `src/components/` | Fælles dele: menu, kort, knapper, telefonramme, døgnbånd |
-| `src/prototype/` | Opdigtede data og den fælles tilstand |
+| `src/pages/vikar/` | Skærmene i vikarens app |
+| `src/prototype/` | Opdigtede data, den fælles tilstand og reglerne bag sammenhængene (`logic.ts`) med test |
 | `src/lib/pay.ts` | En lille udgave af beregningskernen med test: samme input giver altid samme løn, og hver linje kan forklares |
 | `tailwind.config.ts`, `src/index.css` | Farver og skrifter, aflæst fra CRM'ets side »I dag« |
 

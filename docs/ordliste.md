@@ -26,6 +26,9 @@
 | Kompetence | `competence` | Dokumenterbar færdighed eller godkendelse (fx medicinhåndtering, konflikthåndtering). |
 | Dokument / attest | `document` | Fil eller kontrolregistrering med type, gyldighed og verifikationsstatus. |
 | Kendskab | `familiarity` | Dokumenteret erfaring mellem medarbejder og arbejdssted/indsats (introduceret, antal vagter, seneste vagt). |
+| Akutliste | `standby_list` | Vikarens tilkendegivelse af, at hun kan kaldes ind med kort varsel i et tidsrum (dag, aften eller nat) på en bestemt dag. |
+| Interesse | `interest` | Vikarens markering af, at hun gerne vil have en ledig vagt. Disponenten vælger blandt de interesserede. |
+| Straksbook | `instant_book` | En vagt, vikaren kan tage med ét tryk, fordi stedet er kendt og reglerne er overholdt. |
 | Tilgængelighed | `availability` | Medarbejderens oplyste rådighed: faste mønstre og enkeltdage. |
 | Vagtønske | `shift_preference` | Medarbejderens ønsker til omfang, tidspunkter og steder. |
 | Fravær | `absence` | Sygdom, ferie og andet fravær. |
